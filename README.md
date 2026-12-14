@@ -12,6 +12,10 @@ Felt Online is a private, invite-code Texas Hold'em table for friends. Every pla
 - Dealer, small blind and big blind positions rotate each hand.
 - Player stacks, street contributions, pot, history and winner results stay synchronized for everyone.
 - Reconnect using a session token saved in the browser.
+- Full-screen play mode with the action tray pinned on-screen on phones and desktop.
+- Private hole cards are refreshed immediately when the server sends the player-only state, and are shown prominently before the first preflop decision.
+- Raise amount can be entered numerically or adjusted with the synchronized slider.
+- Action callouts announce player actions (for example, “Olav RAISED”) with flying chips; all-ins trigger a larger table flash, chip burst, confetti and sound.
 - Responsive black/neon-green UI, chip movement, dealt-card animation, win effects and optional sound.
 - Separate `Live Table` page for physical-card games: buy-ins, rebuys, final stacks and suggested settlement (no payments are initiated).
 
@@ -51,6 +55,10 @@ The app binds to `0.0.0.0` and the `PORT` environment variable, as required by R
 - Browser reconnection works while the room still exists in server memory. Players who disconnect during their turn pause the hand until they reconnect; there is no automatic fold timer yet.
 - No login/account system, moderation tools, chat or permanent statistics yet.
 - No real money, deposits, withdrawals, prizes or payment processing. The online mode is for virtual chips only.
+
+## Latest UI update (1.1.0)
+
+The game view is now full-screen with a fixed action area, visible personal cards before the blind decision, and manual raise entry synchronized with the raise slider. Action announcements and all-in effects are client-side visual feedback; poker state and legal actions remain server-authoritative.
 
 ## Tests
 

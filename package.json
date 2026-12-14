@@ -1,8 +1,8 @@
 {
   "name": "felt-online-poker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Felt — real-time private Texas Hold'em tables for friends, using virtual chips only.",
+  "description": "Felt \u2014 real-time private Texas Hold'em tables for friends, using virtual chips only.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
