@@ -9,6 +9,8 @@ function randomInt(max) {
   return crypto.randomInt(0, max);
 }
 
+// Build and freshly shuffle a standard 52-card deck on the server for every hand.
+// Fisher–Yates with crypto.randomInt gives an unbiased order; there is no fixed seed.
 function makeDeck() {
   const deck = [];
   for (const suit of SUITS) for (const rank of RANKS) deck.push({ rank, suit });

@@ -24,6 +24,17 @@ test('deck has 52 unique cards', () => {
   assert.equal(deck.length, 52);
   assert.equal(new Set(deck.map(c => `${c.rank}${c.suit}`)).size, 52);
 });
+test('each fresh hand gets a newly randomized 52-card deck order', () => {
+  const first = makeDeck();
+  const second = makeDeck();
+  const key = (card) => `${card.rank}${card.suit}`;
+  assert.equal(first.length, 52);
+  assert.equal(second.length, 52);
+  assert.equal(new Set(first.map(key)).size, 52);
+  assert.equal(new Set(second.map(key)).size, 52);
+  assert.notDeepEqual(first.map(key), second.map(key));
+});
+
 
 test('evaluates a flush above a straight', () => {
   const flush = bestHand([
