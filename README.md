@@ -1,0 +1,57 @@
+# Felt Online — multiplayer poker MVP
+
+Felt Online is a private, invite-code Texas Hold'em table for friends. Every player joins from their own phone or computer. There are no bots and no real-money features: chips are virtual game points only.
+
+## What is implemented
+
+- Create a private table and join it with a `FELT-XXXXX` room code or invite link.
+- Up to six human players per table; no bots or simulated seats.
+- Each player chooses their own avatar and display name.
+- Server-authoritative 52-card shuffle, blinds, turn order, fold, check, call, bet, raise, all-in, board dealing, showdown, hand evaluation and side pots.
+- The server sends each player's private hole cards only to that player's socket. Public table updates never include hidden hole cards.
+- Dealer, small blind and big blind positions rotate each hand.
+- Player stacks, street contributions, pot, history and winner results stay synchronized for everyone.
+- Reconnect using a session token saved in the browser.
+- Responsive black/neon-green UI, chip movement, dealt-card animation, win effects and optional sound.
+- Separate `Live Table` page for physical-card games: buy-ins, rebuys, final stacks and suggested settlement (no payments are initiated).
+
+## Run locally
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm test
+npm start
+```
+
+Open `http://localhost:10000` in multiple browser windows or phones on the same accessible network. For phones on the same Wi-Fi, use the computer's LAN IP and port `10000`.
+
+## Deploy to Render
+
+This repository includes `render.yaml` for a Render Blueprint. Render supports Node.js web services and inbound WebSocket connections.
+
+1. Put the contents of this folder in the root of a Git repository (for example, a new private GitHub repository).
+2. In Render, choose **New → Blueprint**, connect that repository and select its `render.yaml`.
+3. Review the service named `felt-online` and deploy it.
+4. Open the resulting `https://<service-name>.onrender.com` URL. Share the invite link or room code with friends.
+
+The equivalent manual Web Service settings are:
+
+- Runtime: Node
+- Build command: `npm install`
+- Start command: `npm start`
+- Health check path: `/health`
+
+The app binds to `0.0.0.0` and the `PORT` environment variable, as required by Render.
+
+## Important MVP limits
+
+- Room state is held in server memory. A server restart, deploy or scale-out clears active rooms. Use one server instance for this prototype; add persistent storage and a shared adapter before production or multi-instance scaling.
+- Browser reconnection works while the room still exists in server memory. Players who disconnect during their turn pause the hand until they reconnect; there is no automatic fold timer yet.
+- No login/account system, moderation tools, chat or permanent statistics yet.
+- No real money, deposits, withdrawals, prizes or payment processing. The online mode is for virtual chips only.
+
+## Tests
+
+Run `npm test` for rules-engine tests covering deck uniqueness, hand ranking, full streets, fold wins, wrong-turn rejection, side-pot chip conservation and all-in call decisions.
