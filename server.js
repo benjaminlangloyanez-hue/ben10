@@ -14,7 +14,7 @@ const {
 
 const PORT = Number(process.env.PORT || 10000);
 const HOST = '0.0.0.0';
-const MAX_PLAYERS = 6;
+const MAX_PLAYERS = 9;
 const ROOM_TTL_MS = 12 * 60 * 60 * 1000;
 const ACTION_TIME_MS = 30 * 1000;
 const AVATARS = ['🦊', '🐺', '🐼', '🐸', '🦁', '🐯', '🐵', '🐧', '🦄', '🐲', '🥷', '👽', '🐙', '🦈', '🦉', '🐻'];
@@ -191,7 +191,7 @@ io.on('connection', (socket) => {
 
       if (!player) {
         if (room.status === 'playing' && !room.handOver) throw new Error('Hånden er i gang. Bli med etter at den er ferdig.');
-        if (room.players.length >= MAX_PLAYERS) throw new Error('Bordet er fullt (maks 6 spillere).');
+        if (room.players.length >= MAX_PLAYERS) throw new Error('Bordet er fullt (maks 9 spillere).');
         player = makePlayer({ name: payload.name, avatar: payload.avatar, stack: room.config.startingStack });
         room.players.push(player);
       } else if (player.socketId && player.socketId !== socket.id) {
