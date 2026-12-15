@@ -310,6 +310,7 @@ function startHand(room) {
   if (room.status === 'playing' && !room.handOver) throw new Error('En hånd er allerede i gang.');
 
   room.handNo += 1;
+  room.nextHandAt = null;
   room.deck = makeDeck();
   room.board = [];
   room.history = [];
@@ -466,7 +467,10 @@ function publicRoom(room) {
     dealer: index === room.dealerIndex,
     smallBlind: index === room.smallBlindIndex,
     bigBlind: index === room.bigBlindIndex,
-    revealedHand: room.handOver && room.showdown && p.inHand && !p.folded ? p.hand : null
+    revealedHand: room.handOver && room.showdown && p.inHand && !p.folded ? p.hand : null,
+    revealedHandName: room.handOver && room.showdown && p.inHand && !p.folded ? bestHand([...p.hand, ...room.board]).name : null,
+    isWinner: room.lastWinners.some((winner) => winner.playerId === p.id),
+    wonAmount: room.lastWinners.filter((winner) => winner.playerId === p.id).reduce((sum, winner) => sum + winner.amount, 0)
   }));
   return {
     code: room.code,
@@ -482,6 +486,7 @@ function publicRoom(room) {
     minRaise: room.minRaise,
     turnPlayerId: room.turnPlayerId,
     turnDeadlineAt: room.turnDeadlineAt || null,
+    nextHandAt: room.nextHandAt || null,
     handNo: room.handNo,
     handOver: room.handOver,
     tableMessage: room.tableMessage,
@@ -501,6 +506,7 @@ function privatePlayer(room, playerId) {
   return {
     playerId,
     hand: player.hand,
+    handName: room.board.length >= 3 && player.inHand && !player.folded ? bestHand([...player.hand, ...room.board]).name : null,
     canAct,
     toCall,
     maxTo,

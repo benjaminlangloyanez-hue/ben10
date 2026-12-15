@@ -14,7 +14,7 @@ const {
 
 const PORT = Number(process.env.PORT || 10000);
 const HOST = '0.0.0.0';
-const MAX_PLAYERS = 6;
+const MAX_PLAYERS = 9;
 const ROOM_TTL_MS = 12 * 60 * 60 * 1000;
 const ACTION_TIME_MS = 30 * 1000;
 const AVATARS = ['🦊', '🐺', '🐼', '🐸', '🦁', '🐯', '🐵', '🐧', '🦄', '🐲', '🥷', '👽', '🐙', '🦈', '🦉', '🐻'];
@@ -96,8 +96,15 @@ function attachPlayer(socket, room, player) {
   room.updatedAt = Date.now();
 }
 
+const NEXT_HAND_DELAY_MS = 5 * 1000;
+
 function armTurnClock(room) {
-  room.turnDeadlineAt = room.status === 'playing' && !room.handOver && room.turnPlayerId ? Date.now() + ACTION_TIME_MS : null;
+  const playing = room.status === 'playing' && !room.handOver && room.turnPlayerId;
+  room.turnDeadlineAt = playing ? Date.now() + ACTION_TIME_MS : null;
+  const readyPlayers = room.players.filter((player) => player.connected && player.stack > 0).length;
+  room.nextHandAt = room.handOver && room.status === 'hand-over' && readyPlayers >= 2
+    ? Date.now() + NEXT_HAND_DELAY_MS
+    : null;
 }
 
 function publishRoom(room) {
@@ -160,6 +167,7 @@ io.on('connection', (socket) => {
         turnIndex: -1,
         turnPlayerId: null,
         turnDeadlineAt: null,
+        nextHandAt: null,
         currentBet: 0,
         minRaise: bigBlind,
         round: 'lobby',
@@ -183,7 +191,7 @@ io.on('connection', (socket) => {
 
       if (!player) {
         if (room.status === 'playing' && !room.handOver) throw new Error('Hånden er i gang. Bli med etter at den er ferdig.');
-        if (room.players.length >= MAX_PLAYERS) throw new Error('Bordet er fullt (maks 6 spillere).');
+        if (room.players.length >= MAX_PLAYERS) throw new Error('Bordet er fullt (maks 9 spillere).');
         player = makePlayer({ name: payload.name, avatar: payload.avatar, stack: room.config.startingStack });
         room.players.push(player);
       } else if (player.socketId && player.socketId !== socket.id) {
@@ -193,6 +201,7 @@ io.on('connection', (socket) => {
       }
 
       attachPlayer(socket, room, player);
+      if (room.handOver) armTurnClock(room);
       success(socket, ack, room, player);
     } catch (error) {
       fail(ack, error);
@@ -272,6 +281,27 @@ io.on('connection', (socket) => {
 setInterval(() => {
   const now = Date.now();
   for (const room of rooms.values()) {
+    if (room.handOver && room.nextHandAt && room.nextHandAt <= now) {
+      room.nextHandAt = null;
+      const readyPlayers = room.players.filter((player) => player.connected && player.stack > 0).length;
+      if (readyPlayers >= 2) {
+        try {
+          startHand(room);
+          room.updatedAt = now;
+          armTurnClock(room);
+          publishRoom(room);
+        } catch (error) {
+          console.error('Automatic next hand failed:', error.message);
+          armTurnClock(room);
+          publishRoom(room);
+        }
+      } else {
+        armTurnClock(room);
+        publishRoom(room);
+      }
+      continue;
+    }
+
     if (!room.turnDeadlineAt || room.turnDeadlineAt > now || room.handOver || !room.turnPlayerId) continue;
     const player = room.players.find((p) => p.id === room.turnPlayerId);
     room.turnDeadlineAt = null;
