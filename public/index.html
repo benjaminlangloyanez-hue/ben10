@@ -864,7 +864,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
             <div class="table-turn-cue" id="tableTurnCue" aria-live="polite">WAITING FOR ACTION</div>
             <div class="action-clock" id="actionClock" aria-live="off"><span class="clock-label">TIME TO ACT</span><strong id="actionClockValue">30</strong><span class="clock-unit">SEC</span></div>
             <div class="table-center">
-              <div class="pot-kicker">TOTAL POT</div><div class="pot-amount" id="potAmount">0</div><div class="pot-chips" id="potChips"></div>
+              <div class="pot-kicker" id="potKicker">TOTAL POT</div><div class="pot-amount" id="potAmount">0</div><div class="pot-chips" id="potChips"></div>
               <div class="board" id="boardCards"></div>
               <div class="table-status" id="tableStatus">PRE-FLOP · WAITING</div>
             </div>
@@ -1151,16 +1151,15 @@ function seatCoordinates(index, total, ownIndex) {
   return { x: 50 + Math.cos(angle) * 39, y: 50 + Math.sin(angle) * 36 };
 }
 function getSeatActionTag(player) {
-  const last = (room.history || []).find((line) => line.playerName === player.name && !/blind/i.test(line.action || ''));
+  const markerIndex = (room.history || []).findIndex((line) => line.playerName === 'SYSTEM' && String(line.action || '').toLowerCase().includes(String(room.round || '').toLowerCase()));
+  const streetHistory = markerIndex > 0 ? room.history.slice(0, markerIndex) : room.history;
+  const last = streetHistory.find((line) => line.playerName === player.name && !/blind/i.test(line.action || ''));
   if (!last) return '';
   const action = String(last.action || '').toLowerCase();
   let label = '';
-  let kind = 'neutral';
+  let kind = '';
   if (action.includes('raiser')) { label = `RAISE TO ${fmt(last.amount || 0)}`; kind = 'raise'; }
   else if (action.includes('all-in')) { label = `ALL-IN · ${fmt(last.amount || 0)}`; kind = 'all-in'; }
-  else if (action.includes('caller')) { label = `CALL ${fmt(last.amount || 0)}`; kind = 'call'; }
-  else if (action.includes('checker')) { label = 'CHECK'; kind = 'check'; }
-  else if (action.includes('folder')) { label = 'FOLD'; kind = 'fold'; }
   return label ? `<div class="seat-activity ${kind}">${label}</div>` : '';
 }
 function renderSeats() {
@@ -1364,6 +1363,8 @@ function renderRoom(previous, snapshot) {
   renderSeats();
   const oldPotValue = previous ? Number(previous.pot || 0) : null;
   $('potAmount').textContent = fmt(snapshot.pot);
+  $('potKicker').textContent = snapshot.handOver ? 'POT AWARDED' : 'TOTAL POT';
+  $('sidePot').textContent = fmt(snapshot.pot);
   if (oldPotValue !== null && oldPotValue !== Number(snapshot.pot || 0)) {
     const potEl = $('potAmount');
     potEl.classList.remove('pot-change');
@@ -1380,7 +1381,7 @@ function renderRoom(previous, snapshot) {
   $('boardCards').innerHTML = Array.from({ length: 5 }, (_, i) => snapshot.board[i] ? cardHTML(snapshot.board[i], false, previous && i >= previous.board.length ? 'new-card' : '') : '<div class="playing-card board-slot" aria-hidden="true"></div>').join('');
   const bigBlind = Math.max(1, snapshot.config.bigBlind);
   const chipCount = snapshot.pot > 0 ? Math.min(36, Math.max(1, Math.ceil(snapshot.pot / bigBlind))) : 0;
-  const chipColors = ['chip-red','chip-black','chip-ivory','chip-blue','chip-red','chip-black'];
+  const chipColors = ['chip-red','chip-blue','chip-black','chip-ivory','chip-green','chip-red'];
   $('potChips').innerHTML = chipCount ? `<div class="pot-chip-field" aria-label="Potten inneholder ${fmt(snapshot.pot)} chips">${Array.from({ length: chipCount }, (_, i) => `<span class="poker-chip ${chipColors[i % chipColors.length]}" style="--chip-index:${i};--pile-x:${Math.floor(i / 9) * 22}px;--pile-y:${-(i % 9) * 2}px"><i data-value="${i % 9 === 0 ? 'F' : ''}"></i></span>`).join('')}</div>` : '<span class="pot-empty">NO CHIPS IN POT</span>';
   $('playerCountLabel').textContent = `(${snapshot.players.length}/6)`;
   $('playerList').innerHTML = snapshot.players.map((p) => `<div class="player-row"><div class="avatar-mini">${avatarHTML(p.avatar)}</div><span class="p-name">${escapeHTML(p.name)}${p.id === me.playerId ? ' (you)' : ''}</span><strong>${fmt(p.stack)}</strong><i class="status-dot ${p.connected ? 'online' : ''}"></i></div>`).join('');
@@ -1398,13 +1399,14 @@ function renderRoom(previous, snapshot) {
       if (winner.handName) current.hands.add(winner.handName);
       combined.set(winner.playerId, current);
     });
+    const totalAwarded = [...combined.values()].reduce((sum, winner) => sum + winner.amount, 0);
     const winnersMarkup = [...combined.values()].map((winner) =>
       `<div class="result-winner"><b>${escapeHTML(winner.name)}</b><span>${[...winner.hands].map(escapeHTML).join(' / ')}</span><strong>+${fmt(winner.amount)}</strong></div>`
     ).join('');
     const nextHandButton = me.isHost
       ? '<button class="btn btn-primary next-hand-inline" onclick="startHand()">DEAL NOW ↻</button>'
       : '<span class="next-hand-wait">NEXT HAND AUTOMATIC</span>';
-    $('resultBanner').innerHTML = `<div class="result-title"><span class="winner-crown">♛</span><strong>HAND WON</strong></div><div class="result-winners">${winnersMarkup}</div><div class="next-hand-bar"><span id="nextHandCountdown">NEXT HAND IN 5 SEC</span>${nextHandButton}</div>`;
+    $('resultBanner').innerHTML = `<div class="result-title"><span class="winner-crown">♛</span><strong>HAND WON · ${fmt(totalAwarded)} CHIPS</strong></div><div class="result-winners">${winnersMarkup}</div><div class="next-hand-bar"><span id="nextHandCountdown">NEXT HAND IN 5 SEC</span>${nextHandButton}</div>`;
   }
   renderNextHandCountdown(snapshot.nextHandAt);
   if (snapshot.handOver && previous && !previous.handOver) {
