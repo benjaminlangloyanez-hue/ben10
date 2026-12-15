@@ -845,6 +845,10 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
   }
 }
 
+/* Keep the table area hidden while the room is still in the lobby. */
+@media screen and (min-width:701px){
+  body.playing-mode #tableLayout.hidden{display:none!important}
+}
 </style>
 </head>
 <body>
