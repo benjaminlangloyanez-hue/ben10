@@ -207,7 +207,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
 @keyframes holeCardReveal{from{opacity:0;transform:translateY(18px) rotate(0) scale(.7)}to{opacity:1}}
 .pot-chips{height:auto;min-height:42px;max-width:100%;margin:5px auto 9px;overflow:visible}
 .pot-chip-field{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:40px;max-width:100%;padding:0 10px;filter:drop-shadow(0 7px 5px #000b)}
-.pot-chip-field .poker-chip{width:27px;height:27px;margin-left:-8px;flex:0 0 27px;transform:translate(var(--pile-x),calc(var(--pile-y) * -1px + var(--chip-index) * -.15px));}
+.pot-chip-field .poker-chip{width:27px;height:27px;margin-left:-8px;flex:0 0 27px;transform:translate(var(--pile-x),var(--pile-y));}
 .pot-chip-field .poker-chip i:after{font-size:7px}
 .table-chip-flight{position:absolute;z-index:20;left:var(--sx);top:var(--sy);width:25px;height:25px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;opacity:0;animation:casinoChipPush .82s cubic-bezier(.18,.72,.22,1) var(--chip-delay,0ms) forwards;filter:drop-shadow(0 5px 4px #000b)}
 .table-chip-flight i{position:absolute;inset:0;border:4px solid #211413;border-radius:50%;background:repeating-conic-gradient(from 0deg,#f1dfca 0 12deg,#a52c37 12deg 24deg);box-shadow:inset 0 0 0 1px #fff8,0 2px 0 #100707}
@@ -726,7 +726,7 @@ function renderRoom(previous, snapshot) {
   const bigBlind = Math.max(1, snapshot.config.bigBlind);
   const chipCount = snapshot.pot > 0 ? Math.min(36, Math.max(1, Math.ceil(snapshot.pot / bigBlind))) : 0;
   const chipColors = ['chip-red','chip-black','chip-ivory','chip-blue','chip-red','chip-black'];
-  $('potChips').innerHTML = chipCount ? `<div class="pot-chip-field" aria-label="Potten inneholder ${fmt(snapshot.pot)} chips">${Array.from({ length: chipCount }, (_, i) => `<span class="poker-chip ${chipColors[i % chipColors.length]}" style="--chip-index:${i};--pile-x:${Math.floor(i / 9) * 22}px;--pile-y:${(i % 9) * 2}px"><i data-value="${i % 9 === 0 ? 'F' : ''}"></i></span>`).join('')}</div>` : '<span class="pot-empty">NO CHIPS IN POT</span>';
+  $('potChips').innerHTML = chipCount ? `<div class="pot-chip-field" aria-label="Potten inneholder ${fmt(snapshot.pot)} chips">${Array.from({ length: chipCount }, (_, i) => `<span class="poker-chip ${chipColors[i % chipColors.length]}" style="--chip-index:${i};--pile-x:${Math.floor(i / 9) * 22}px;--pile-y:${-(i % 9) * 2}px"><i data-value="${i % 9 === 0 ? 'F' : ''}"></i></span>`).join('')}</div>` : '<span class="pot-empty">NO CHIPS IN POT</span>';
   $('playerCountLabel').textContent = `(${snapshot.players.length}/6)`;
   $('playerList').innerHTML = snapshot.players.map((p) => `<div class="player-row"><div class="avatar-mini">${avatarHTML(p.avatar)}</div><span class="p-name">${escapeHTML(p.name)}${p.id === me.playerId ? ' (you)' : ''}</span><strong>${fmt(p.stack)}</strong><i class="status-dot ${p.connected ? 'online' : ''}"></i></div>`).join('');
   $('historyList').innerHTML = snapshot.history.length ? snapshot.history.slice(0, 14).map((line) => `<div class="history-line"><span><b>${escapeHTML(line.playerName)}</b> ${escapeHTML(line.action)}</span><em>${line.amount === null ? '' : fmt(line.amount)}</em></div>`).join('') : '<div class="history-line">Ingen handlinger ennå.</div>';
