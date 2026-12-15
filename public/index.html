@@ -801,6 +801,50 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
 @media(max-width:700px){
   .seat-activity-anchor,.seat-hand-strength,.seat-win-amount{display:none!important}
 }
+/* NINE PLAYER TABLE FIT */
+
+@media (min-width:701px){
+  body.playing-mode .table-wrap.nine-player-table .seat{
+    width:clamp(86px,7.4vw,112px);
+    padding:5px 6px 5px;
+    border-radius:9px;
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-avatar{
+    width:22px;height:22px;font-size:14px;
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-name{
+    max-width:72px;font-size:clamp(7px,.64vw,9px);
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-stack{
+    font-size:clamp(7px,.62vw,9px);
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-cards{
+    min-height:clamp(24px,3.5vh,32px);gap:3px;margin-top:3px;
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-cards .playing-card{
+    width:clamp(18px,1.8vw,25px);height:clamp(25px,2.6vw,35px);
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-cards .playing-card .rank,
+  body.playing-mode .table-wrap.nine-player-table .seat-cards .playing-card .suit{
+    font-size:9px;
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-hand-strength{
+    font-size:6px;padding:1px 4px;
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-action{
+    font-size:6px;min-height:7px;
+  }
+  body.playing-mode .table-wrap.nine-player-table .role-marker{
+    min-width:19px;height:19px;font-size:7px;
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-activity-anchor{
+    max-width:90px;
+  }
+  body.playing-mode .table-wrap.nine-player-table .seat-activity{
+    padding:3px 5px;font-size:6px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -829,7 +873,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
           <div class="field full"><label for="startingStack">STARTSTACK · VIRTUELLE CHIPS</label><input id="startingStack" type="number" min="100" value="1000"></div>
         </div>
         <button class="btn btn-primary btn-block" id="createBtn" onclick="createRoom()">Create table <span>↗</span></button>
-        <div class="note">Maks 6 venner · Ingen bots · Kun virtuelle chips.</div>
+        <div class="note">Maks 9 spillere · Ingen bots · Kun virtuelle chips.</div>
       </div>
       <div class="card">
         <div class="eyebrow">02 / JOIN TABLE</div>
@@ -1353,6 +1397,7 @@ function renderNextHandCountdown(deadline) {
 function renderRoom(previous, snapshot) {
   me.isHost = snapshot.hostId === me.playerId;
   const inLobby = snapshot.status === 'lobby';
+  $('tableWrap').classList.toggle('nine-player-table', snapshot.players.length > 6);
   $('lobbyPanel').classList.toggle('hidden', !inLobby);
   $('tableLayout').classList.toggle('hidden', inLobby);
   $('roomKicker').textContent = inLobby ? 'PRIVATE TABLE · LOBBY' : `PRIVATE TABLE · HAND #${snapshot.handNo}`;
