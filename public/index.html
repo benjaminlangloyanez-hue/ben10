@@ -661,6 +661,47 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
   .playing-mode .side-panel{height:auto;max-height:calc(100vh - 88px)}
 }
 
+
+/* FELT DESKTOP SCROLL V2 — make the room itself the scroll viewport */
+@media (min-width:701px){
+  html:has(body.playing-mode),body.playing-mode{
+    width:100%!important;height:100%!important;min-height:0!important;
+    overflow:hidden!important;
+  }
+  .playing-mode #roomView{
+    position:fixed!important;inset:58px 0 0!important;
+    width:100vw!important;height:auto!important;max-height:none!important;
+    min-height:0!important;box-sizing:border-box!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    overflow-x:hidden!important;overflow-y:scroll!important;
+    overscroll-behavior-y:contain;scrollbar-gutter:stable;
+    padding:12px clamp(14px,1.8vw,28px) 42px!important;
+  }
+  .playing-mode #roomView.hidden{display:none!important}
+  .playing-mode #tableLayout{
+    flex:0 0 auto!important;width:100%!important;height:auto!important;
+    min-height:0!important;overflow:visible!important;align-items:start!important;
+  }
+  .playing-mode #tableLayout>.main-col{
+    height:auto!important;min-height:0!important;overflow:visible!important;
+    grid-template-rows:minmax(500px,calc(100vh - 390px)) auto!important;
+  }
+  .playing-mode .table-card{
+    height:100%!important;min-height:500px!important;overflow:hidden!important;
+  }
+  .playing-mode .table-wrap{
+    height:100%!important;min-height:500px!important;flex:1 1 auto!important;
+  }
+  .playing-mode .side-panel{
+    position:sticky!important;top:12px!important;
+    height:auto!important;max-height:calc(100vh - 82px)!important;
+    overflow-y:auto!important;overscroll-behavior:contain;
+  }
+}
+@media (min-width:701px) and (max-height:760px){
+  .playing-mode #tableLayout>.main-col{grid-template-rows:500px auto!important}
+}
+
 </style>
 </head>
 <body>
