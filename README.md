@@ -56,7 +56,7 @@ The app binds to `0.0.0.0` and the `PORT` environment variable, as required by R
 - No login/account system, moderation tools, chat or permanent statistics yet.
 - No real money, deposits, withdrawals, prizes or payment processing. The online mode is for virtual chips only.
 
-## Latest UI update (1.1.1)
+## Latest UI update (1.1.0)
 
 The game view is now full-screen with a fixed action area, visible personal cards before the blind decision, and manual raise entry synchronized with the raise slider. Action announcements and all-in effects are client-side visual feedback; poker state and legal actions remain server-authoritative.
 
@@ -64,6 +64,13 @@ The game view is now full-screen with a fixed action area, visible personal card
 
 Run `npm test` for rules-engine tests covering deck uniqueness, hand ranking, full streets, fold wins, wrong-turn rejection, side-pot chip conservation and all-in call decisions.
 
-## Deck randomness and table layout (1.1.1)
 
-Every hand creates a fresh standard 52-card deck on the server. The deck is shuffled with Fisher–Yates using Node.js `crypto.randomInt` (no fixed seed or client-side card ordering), and the normal burn cards are used before flop, turn and river. The full-screen layout now reserves a stable flexible area for the poker table on desktop and mobile, and empty community-card slots remain visible before the flop.
+## Table polish and game-logic fixes (1.2.0)
+
+- Added self-contained CSS poker-chip art for the pot, player stacks and bets.
+- Added separate dealer, small-blind and big-blind table buttons, including the dealer/small-blind combination in heads-up play.
+- Made the current actor and own turn more prominent, and moved the host's next-hand button into the visible result panel so it works on mobile too.
+- Prevented the All-in control from offering an illegal raise when no other player can respond.
+- Fixed side-pot handling when all players who contributed to a higher side-pot layer have folded: the remaining live players now contest that dead money instead of receiving an incorrect refund to folded players.
+- Validated the physical-table ledger: names are unique, buy-ins/rebuys/final stacks are whole chips, and editing a final stack invalidates a previous settlement result.
+- No remote asset dependency; all chip and role-marker artwork is CSS-based.

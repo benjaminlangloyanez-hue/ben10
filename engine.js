@@ -148,17 +148,14 @@ function distributePots(room) {
     const eligible = contributors.filter((p) => !p.folded);
     if (!amount || !contributors.length) continue;
 
-    // An unmatched excess layer is returned to its contributors instead of being awarded to folded players.
-    if (!eligible.length) {
-      const refundEach = level - (levels[levels.indexOf(level) - 1] || 0);
-      contributors.forEach((p) => { p.stack += refundEach; });
-      log(room, 'SYSTEM', 'Umatchet innsats returnert', refundEach * contributors.length);
-      continue;
-    }
-
+    // Chips from a side-pot layer can become dead money when every player who
+    // contributed at that level has folded. The remaining live players still
+    // contest that money; it must never be refunded to folded players.
+    const potEligible = eligible.length ? eligible : activePlayers(room);
+    if (!potEligible.length) throw new Error('Ingen aktive spillere kan vinne potten.');
     let winningPlayers = [];
     let winningHand = null;
-    for (const player of eligible) {
+    for (const player of potEligible) {
       const evaluated = bestHand([...player.hand, ...room.board]);
       if (!winningHand || compareScore(evaluated.score, winningHand.score) > 0) {
         winningHand = evaluated;
@@ -521,6 +518,7 @@ module.exports = {
   publicRoom,
   privatePlayer,
   potTotal,
+  distributePots,
   activePlayers,
   actionablePlayers
 };
