@@ -1106,6 +1106,19 @@ function seatCoordinates(index, total, ownIndex) {
   const angle = (90 + relative * (360 / total)) * Math.PI / 180;
   return { x: 50 + Math.cos(angle) * 39, y: 50 + Math.sin(angle) * 36 };
 }
+function getSeatActionTag(player) {
+  const last = (room.history || []).find((line) => line.playerName === player.name && !/blind/i.test(line.action || ''));
+  if (!last) return '';
+  const action = String(last.action || '').toLowerCase();
+  let label = '';
+  let kind = 'neutral';
+  if (action.includes('raiser')) { label = `RAISE TO ${fmt(last.amount || 0)}`; kind = 'raise'; }
+  else if (action.includes('all-in')) { label = `ALL-IN · ${fmt(last.amount || 0)}`; kind = 'all-in'; }
+  else if (action.includes('caller')) { label = `CALL ${fmt(last.amount || 0)}`; kind = 'call'; }
+  else if (action.includes('checker')) { label = 'CHECK'; kind = 'check'; }
+  else if (action.includes('folder')) { label = 'FOLD'; kind = 'fold'; }
+  return label ? `<div class="seat-activity ${kind}">${label}</div>` : '';
+}
 function renderSeats() {
   const players = room.players;
   const ownIndex = Math.max(0, players.findIndex((p) => p.id === me.playerId));
@@ -1113,21 +1126,32 @@ function renderSeats() {
     const pos = seatCoordinates(index, players.length, ownIndex);
     const isMe = player.id === me.playerId;
     const isTurn = player.id === room.turnPlayerId;
+    const isWinner = !!player.isWinner || (room.lastWinners || []).some((winner) => winner.playerId === player.id);
     const cards = isMe ? (privateState?.hand || []) : (player.revealedHand || []);
-    const cardMarkup = cards.length === 2 ? cards.map((card, i) => cardHTML(card, false, isMe ? `my-table-card my-card-${i + 1}` : '')).join('') : player.inHand && !player.folded ? cardHTML(null, true) + cardHTML(null, true) : '';
+    const revealCards = !isMe && !!player.revealedHand;
+    const cardMarkup = cards.length === 2
+      ? cards.map((card, i) => cardHTML(card, false, `${isMe ? `my-table-card my-card-${i + 1}` : ''} ${revealCards ? `showdown-reveal reveal-delay-${i}` : ''}`)).join('')
+      : player.inHand && !player.folded ? cardHTML(null, true) + cardHTML(null, true) : '';
+    const handLabel = isMe ? privateState?.handName : player.revealedHandName;
+    const handBadge = handLabel ? `<div class="seat-hand-strength">${escapeHTML(handLabel)}</div>` : '';
     const markers = [
       player.dealer ? '<span class="role-marker dealer-marker" title="Dealer button" aria-label="Dealer button"><b>D</b></span>' : '',
       player.smallBlind ? '<span class="role-marker small-blind-marker" title="Small blind" aria-label="Small blind"><b>SB</b></span>' : '',
       player.bigBlind ? '<span class="role-marker big-blind-marker" title="Big blind" aria-label="Big blind"><b>BB</b></span>' : ''
     ].join('');
-    const action = player.folded ? 'FOLDED' : player.allIn ? 'ALL-IN' : isTurn ? (isMe ? 'YOUR TURN' : 'ACTING NOW') : '';
-    const actionClass = player.folded ? 'is-folded' : player.allIn ? 'is-all-in' : isTurn ? 'is-turn' : '';
-    return `<div class="seat ${isMe ? 'me' : ''} ${isTurn ? 'active' : ''} ${player.folded ? 'folded' : ''} ${player.allIn ? 'all-in-seat' : ''} ${!player.connected ? 'offline' : ''}" style="left:${pos.x}%;top:${pos.y}%">
+    const action = isWinner ? 'WINNER' : player.folded ? 'FOLDED' : player.allIn ? 'ALL-IN' : isTurn ? (isMe ? 'YOUR TURN' : 'ACTING NOW') : '';
+    const actionClass = isWinner ? 'is-winner' : player.folded ? 'is-folded' : player.allIn ? 'is-all-in' : isTurn ? 'is-turn' : '';
+    const side = pos.x < 50 ? 'inner-right' : 'inner-left';
+    return `<div class="seat ${isMe ? 'me' : ''} ${isTurn ? 'active' : ''} ${isWinner ? 'winner-seat' : ''} ${player.folded ? 'folded' : ''} ${player.allIn ? 'all-in-seat' : ''} ${!player.connected ? 'offline' : ''}" style="left:${pos.x}%;top:${pos.y}%">
       <div class="seat-role-markers">${markers}</div>
       <div class="seat-main"><div class="seat-avatar">${avatarHTML(player.avatar)}</div><div><div class="seat-name">${escapeHTML(player.name)}${isMe ? ' · YOU' : ''}</div><div class="seat-stack"><span class="stack-chip-icon" aria-hidden="true"></span>${fmt(player.stack)}</div></div></div>
       ${!player.connected ? '<div class="seat-flags"><span class="flag offline">OFFLINE</span></div>' : ''}
-      <div class="seat-cards">${cardMarkup}</div><div class="seat-action ${actionClass}">${action}</div>
+      <div class="seat-cards">${cardMarkup}</div>
+      ${handBadge}
+      <div class="seat-action ${actionClass}">${action}</div>
+      ${getSeatActionTag(player) ? `<div class="seat-activity-anchor ${side}">${getSeatActionTag(player)}</div>` : ''}
       ${player.streetBet > 0 ? `<div class="seat-bet"><span class="bet-chip-icon" aria-hidden="true"></span><b>${fmt(player.streetBet)}</b></div>` : ''}
+      ${isWinner && player.wonAmount ? `<div class="seat-win-amount">+${fmt(player.wonAmount)}</div>` : ''}
     </div>`;
   }).join('');
 }
@@ -1137,30 +1161,33 @@ function addChipFlight(playerId, amount = null, mode = 'push') {
   if (index < 0) return;
   const pos = seatCoordinates(index, room.players.length, ownIndex);
   const bounds = $('tableWrap').getBoundingClientRect();
-  const targetX = mode === 'collect' ? 50 : 50;
-  const targetY = mode === 'collect' ? 52 : 54;
-  const startX = mode === 'collect' ? 50 + (Math.random() * 10 - 5) : pos.x;
-  const startY = mode === 'collect' ? 54 + (Math.random() * 6 - 3) : pos.y;
-  const count = Math.min(12, Math.max(3, Math.ceil((Number(amount) || 1) / Math.max(1, room.config.bigBlind))));
-  const palette = ['chip-red','chip-black','chip-ivory','chip-red','chip-black'];
+  const fromPot = mode === 'award';
+  const startX = fromPot ? 50 + (Math.random() * 7 - 3.5) : pos.x;
+  const startY = fromPot ? 53 + (Math.random() * 5 - 2.5) : pos.y;
+  const targetX = fromPot ? pos.x : 50;
+  const targetY = fromPot ? pos.y : 53;
+  const count = Math.min(mode === 'award' ? 18 : 12, Math.max(3, Math.ceil((Number(amount) || 1) / Math.max(1, room.config.bigBlind))));
+  const palette = ['chip-red','chip-blue','chip-black','chip-ivory','chip-green','chip-red'];
   for (let i = 0; i < count; i += 1) {
     const el = document.createElement('div');
-    el.className = 'table-chip-flight ' + (mode === 'collect' ? 'collecting' : 'pushing') + ' ' + palette[i % palette.length];
-    el.style.setProperty('--sx', startX + '%'); el.style.setProperty('--sy', startY + '%');
-    el.style.setProperty('--dx', ((targetX - startX) * bounds.width / 100 + (Math.random() * 42 - 21)) + 'px');
-    el.style.setProperty('--dy', ((targetY - startY) * bounds.height / 100 + (Math.random() * 22 - 11)) + 'px');
-    el.style.setProperty('--chip-delay', (i * 28) + 'ms');
+    el.className = 'table-chip-flight ' + (mode === 'award' ? 'awarding' : mode === 'collect' ? 'collecting' : 'pushing') + ' ' + palette[i % palette.length];
+    el.style.setProperty('--sx', startX + '%');
+    el.style.setProperty('--sy', startY + '%');
+    el.style.setProperty('--dx', ((targetX - startX) * bounds.width / 100 + (Math.random() * 34 - 17)) + 'px');
+    el.style.setProperty('--dy', ((targetY - startY) * bounds.height / 100 + (Math.random() * 18 - 9)) + 'px');
+    el.style.setProperty('--chip-delay', (i * 32) + 'ms');
     el.innerHTML = '<i aria-hidden="true"></i>';
     $('tableWrap').appendChild(el);
-    setTimeout(() => el.remove(), mode === 'collect' ? 1050 : 850);
+    setTimeout(() => el.remove(), mode === 'award' ? 1450 : 1050);
   }
-  if (mode === 'push') {
+  if (mode !== 'collect') {
     const label = document.createElement('div');
-    label.className = 'chip-flight-label';
-    label.style.left = pos.x + '%'; label.style.top = pos.y + '%';
-    label.textContent = amount === null ? 'CHIPS' : '+' + fmt(amount);
+    label.className = 'chip-flight-label ' + (mode === 'award' ? 'award-label' : '');
+    label.style.left = pos.x + '%';
+    label.style.top = pos.y + '%';
+    label.textContent = amount === null ? 'CHIPS' : (mode === 'award' ? '+' : '+') + fmt(amount);
     $('tableWrap').appendChild(label);
-    setTimeout(() => label.remove(), 900);
+    setTimeout(() => label.remove(), 1100);
   }
 }
 function triggerWin() {
@@ -1235,8 +1262,18 @@ function renderActionClock(snapshot) {
   if (!snapshot.turnDeadlineAt || snapshot.handOver || !snapshot.turnPlayerId) {
     clock.classList.remove('visible','urgent','critical');
     $('actionClockValue').textContent = '30';
+    clock.style.removeProperty('left');
+    clock.style.removeProperty('top');
     if (actionClockInterval) { clearInterval(actionClockInterval); actionClockInterval = null; }
     return;
+  }
+  const activeIndex = snapshot.players.findIndex((player) => player.id === snapshot.turnPlayerId);
+  const ownIndex = Math.max(0, snapshot.players.findIndex((player) => player.id === me.playerId));
+  if (activeIndex >= 0) {
+    const pos = seatCoordinates(activeIndex, snapshot.players.length, ownIndex);
+    const clockX = Math.max(12, Math.min(88, pos.x + (pos.x < 50 ? 13 : -13)));
+    clock.style.left = clockX + '%';
+    clock.style.top = Math.max(12, Math.min(88, pos.y)) + '%';
   }
   clock.classList.add('visible');
   const update = () => {
