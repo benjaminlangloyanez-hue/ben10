@@ -777,7 +777,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
 @keyframes casinoChipAward{
   0%{opacity:0;transform:translate(0,0) scale(.65) rotate(-60deg)}
   12%{opacity:1}
-  70%{opacity:1;transform:translate(calc(var(--dx)*.82),calc(var(--dy)*.82)) scale(1.05) rotate(300deg)}
+  70%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.05) rotate(300deg)}
   100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.72) rotate(460deg)}
 }
 @keyframes winnerSeatGlow{
@@ -1156,7 +1156,7 @@ function seatCoordinates(index, total, ownIndex) {
 }
 function getSeatActionTag(player) {
   const markerIndex = (room.history || []).findIndex((line) => line.playerName === 'SYSTEM' && String(line.action || '').toLowerCase().includes(String(room.round || '').toLowerCase()));
-  const streetHistory = markerIndex > 0 ? room.history.slice(0, markerIndex) : room.history;
+  const streetHistory = markerIndex >= 0 ? room.history.slice(0, markerIndex) : room.history;
   const last = streetHistory.find((line) => line.playerName === player.name && !/blind/i.test(line.action || ''));
   if (!last) return '';
   const action = String(last.action || '').toLowerCase();
