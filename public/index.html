@@ -797,6 +797,10 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
   .winner-seat,.showdown-reveal,.seat-hand-strength,.table-chip-flight,.action-clock.critical{animation:none!important}
 }
 
+
+@media(max-width:700px){
+  .seat-activity-anchor,.seat-hand-strength,.seat-win-amount{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1310,13 +1314,18 @@ function renderActionClock(snapshot) {
     if (actionClockInterval) { clearInterval(actionClockInterval); actionClockInterval = null; }
     return;
   }
-  const activeIndex = snapshot.players.findIndex((player) => player.id === snapshot.turnPlayerId);
-  const ownIndex = Math.max(0, snapshot.players.findIndex((player) => player.id === me.playerId));
-  if (activeIndex >= 0) {
-    const pos = seatCoordinates(activeIndex, snapshot.players.length, ownIndex);
-    const clockX = Math.max(12, Math.min(88, pos.x + (pos.x < 50 ? 13 : -13)));
-    clock.style.left = clockX + '%';
-    clock.style.top = Math.max(12, Math.min(88, pos.y)) + '%';
+  if (window.innerWidth > 700) {
+    const activeIndex = snapshot.players.findIndex((player) => player.id === snapshot.turnPlayerId);
+    const ownIndex = Math.max(0, snapshot.players.findIndex((player) => player.id === me.playerId));
+    if (activeIndex >= 0) {
+      const pos = seatCoordinates(activeIndex, snapshot.players.length, ownIndex);
+      const clockX = Math.max(12, Math.min(88, pos.x + (pos.x < 50 ? 13 : -13)));
+      clock.style.left = clockX + '%';
+      clock.style.top = Math.max(12, Math.min(88, pos.y)) + '%';
+    }
+  } else {
+    clock.style.removeProperty('left');
+    clock.style.removeProperty('top');
   }
   clock.classList.add('visible');
   const update = () => {
