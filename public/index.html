@@ -318,6 +318,159 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
   .poker-table{width:84%;height:77%}
   .seat{width:184px}
 }
+
+/* FELT 1.5 — mahogany, burgundy felt and context-aware action controls */
+:root{--bg:#080607;--panel:#130d0e;--panel2:#1c1214;--line:#4a2a2a;--text:#f6eee9;--muted:#ad9994;--green:#d8b182;--green2:#a76b4d;--felt:#721522;--felt2:#3e0d16;--red:#ed424c;--gold:#dfb778}
+body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),radial-gradient(ellipse at 95% 35%,#200d10 0,transparent 29%),#080607}
+.playing-mode .topbar{position:fixed;top:0;left:0;right:0;z-index:36;height:58px;margin:0;padding:0 26px;background:linear-gradient(180deg,#0b0809f5,#0b0809e8);border-bottom:1px solid #4b302d88;backdrop-filter:blur(18px);box-shadow:0 8px 26px #0006}
+.playing-mode .brand{font-family:Georgia,serif;font-size:24px;letter-spacing:.02em;color:#f7eee7}
+.playing-mode .brand-mark{height:37px;width:37px;border-radius:11px;background:linear-gradient(145deg,#ff7775,#a51625);color:#fff4ed;box-shadow:0 0 24px #e53a4938}
+.playing-mode #roomView{padding-top:72px;background:radial-gradient(ellipse at 50% -10%,#2d1318 0,transparent 45%),#080607}
+.playing-mode .room-head{margin-bottom:9px;min-height:45px}
+.playing-mode .room-name{font-size:22px;letter-spacing:-.035em}
+.playing-mode .room-head .eyebrow{color:#d3a878;letter-spacing:.18em}
+.playing-mode .room-code{color:#a99591}
+.playing-mode .room-code strong{color:#eab98c}
+.playing-mode .room-actions .btn{border-radius:999px}
+.playing-mode .online-pill{border-color:#8d5e5366;background:#74312b24;color:#e6b8a3}
+.playing-mode .sound-btn{background:#120d0e;border-color:#4d302d;color:#e8d8d0}
+.playing-mode .table-card{background:linear-gradient(145deg,#151011,#0a0809);border-color:#543532;box-shadow:0 24px 65px #000b}
+.playing-mode .table-wrap{background:radial-gradient(ellipse at 50% 48%,#1e1113 0,#100a0b 65%,#090607 100%)}
+.playing-mode .poker-table{background:radial-gradient(ellipse at 50% 36%,#9d202f 0,#781522 40%,#570e1b 74%,#390a13 100%);border:13px solid #321813;box-shadow:0 0 0 2px #b17b55a8,0 0 0 7px #170e0c,0 0 0 9px #5a3226,0 0 42px #a32b3a38,inset 0 0 0 2px #efc08a2b,inset 0 0 52px #25040b88}
+.playing-mode .poker-table:before{inset:13px;border:1px solid #e7b27d55;box-shadow:inset 0 0 30px #24050b44}
+.playing-mode .poker-table:after{color:#f6d3c20d;letter-spacing:.85em}
+.playing-mode .poker-table.deal-flash{box-shadow:0 0 0 2px #f1c18b,0 0 0 7px #170e0c,0 0 0 9px #69412f,0 0 60px #f04b5966,inset 0 0 50px #26050c}
+.playing-mode .table-center{top:51%;width:min(510px,67%)}
+.playing-mode .pot-kicker{color:#edc4a9;letter-spacing:.24em}
+.playing-mode .pot-amount{color:#fff3e8;text-shadow:0 0 26px #f5c39c62}
+.playing-mode .table-status{color:#f1c7b2a8}
+.playing-mode .board .board-slot{opacity:.55;background:linear-gradient(145deg,#45121b,#27090f);border:1px solid #ce8b806f;box-shadow:inset 0 0 16px #100407,0 4px 10px #0007}
+.playing-mode .playing-card.back{background:repeating-linear-gradient(45deg,#3a0c14 0 5px,#641421 5px 7px);border:2px solid #dba77f;color:#f0c8ab}
+.playing-mode .playing-card.back:after{border-color:#e9b68e88;color:#e7b991}
+.playing-mode .seat{background:linear-gradient(145deg,#1a1112ed,#0b0809f4);border-color:#85605277;box-shadow:0 12px 28px #000a}
+.playing-mode .seat.me{border-color:#d9a86f;box-shadow:0 0 0 1px #e4b87b44,0 0 24px #dc9b5c2b,0 10px 26px #000a}
+.playing-mode .seat.active{border-color:#ffd69c;box-shadow:0 0 0 2px #e9ae6b8c,0 0 0 5px #d47f451f,0 0 34px #f2a85d77,0 10px 28px #000b}
+.playing-mode .seat.active:before{border-color:#f4c78caa}
+.playing-mode .seat-stack,.playing-mode .seat-action{color:#efc28d}
+.playing-mode .seat-action.is-turn{background:linear-gradient(130deg,#ffe0aa,#cf925b);color:#24130c;box-shadow:0 0 18px #e5a75b66}
+.playing-mode .seat-bet{background:linear-gradient(145deg,#221313,#10090a);border-color:#d7a46b99;color:#ffe6c7;box-shadow:0 5px 14px #000b,0 0 12px #d58f5e20}
+.playing-mode .seat-bet:before{background:conic-gradient(#fff 0 25%,#d64e56 25% 50%,#fff 50% 75%,#8c1e2b 75%)}
+.playing-mode .stack-chip-icon,.playing-mode .bet-chip-icon,.playing-mode .chip-flight-icon{border-color:#ffe2ba;background:repeating-conic-gradient(#f7d49f 0 12deg,#9b4a3e 12deg 24deg);box-shadow:0 1px 0 #160b0a,inset 0 0 0 2px #a8584b}
+.playing-mode .pot-chips{filter:drop-shadow(0 5px 5px #0009)}
+.playing-mode .poker-chip{animation:feltChipSettle  .42s cubic-bezier(.2,.8,.2,1) both}
+.playing-mode .chip-red{--chip-color:#ed776e}
+.playing-mode .chip-ivory{--chip-color:#f2e0c6}
+.playing-mode .chip-blue{--chip-color:#8296b8}
+.playing-mode .side-card{background:linear-gradient(145deg,#181112,#0d090a);border-color:#563936;box-shadow:0 12px 28px #0005}
+.playing-mode .side-card h3{color:#d7b195;letter-spacing:.16em}
+.playing-mode .stat-row{border-color:#ffffff10;color:#b5a09a}
+.playing-mode .stat-row strong{color:#f6e8df}
+.playing-mode .stat-row strong.green{color:#edbd8a}
+.playing-mode .player-row .avatar-mini{background:#2a191a}
+.playing-mode .status-dot.online{background:#7ed08b;box-shadow:0 0 8px #7ed08b}
+.playing-mode .history-line{border-color:#ffffff10;color:#bba7a0}
+.playing-mode .history-line b{color:#f5e4dc}
+.playing-mode .history-line em{color:#e9b780}
+.playing-mode .action-panel.felt-actions{margin-top:0;padding:12px 14px 13px;border:1px solid #a87852;border-radius:16px;background:linear-gradient(145deg,#1a1112f5,#0d090af5);box-shadow:0 0 0 1px #f1c18a20,0 12px 30px #0009;transition:border-color .25s,box-shadow .25s,background .25s}
+.playing-mode .action-panel.felt-actions.is-your-turn{border-color:#e2ac78;box-shadow:0 0 0 1px #e2ac7835,0 0 30px #a73b4022,0 14px 35px #0009;background:linear-gradient(120deg,#211314,#100b0c)}
+.action-header{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:39px;margin-bottom:10px;padding:0 3px}
+.action-header-main{display:flex;align-items:center;gap:11px;min-width:0}
+.action-live-mark{width:4px;height:30px;flex:0 0 4px;border-radius:9px;background:linear-gradient(180deg,#f36c68,#9c1526);box-shadow:0 0 15px #e3404c77}
+.action-header-copy{min-width:0}
+.action-header .turn-title{font-size:15px;font-weight:1000;color:#f5e5db;line-height:1.15}
+.action-header .turn-title span{color:#f0bf90}
+.action-header .decision-call{margin-top:4px;color:#c5a69b;font-size:9px;letter-spacing:.16em;font-weight:950}
+.action-header .call-info{border:1px solid #65403a;background:#130b0d;border-radius:999px;color:#ecc29e;padding:7px 12px;font-size:10px;letter-spacing:.08em;font-weight:950;white-space:nowrap}
+.felt-action-controls{display:grid;grid-template-columns:minmax(78px,.68fr) minmax(88px,.75fr) minmax(330px,3fr) minmax(88px,.78fr) minmax(88px,.78fr);gap:9px;align-items:stretch}
+.felt-action-controls .action-btn{min-height:126px;padding:12px 9px;border-radius:13px;font-size:13px;font-weight:1000;display:flex;align-items:center;justify-content:center;transition:transform .18s,filter .18s,box-shadow .2s,border-color .2s}
+.felt-action-controls .action-btn:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.12)}
+.felt-action-controls .fold-action{background:linear-gradient(145deg,#601b24,#3a1017);border:1px solid #c04755;color:#ffe3df}
+.felt-action-controls .check-action{background:linear-gradient(145deg,#173823,#0d2518);border:1px solid #4a9c66;color:#d5f1dd}
+.felt-action-controls .call-action{background:linear-gradient(145deg,#184b2e,#0e2c1d);border:1px solid #4ba36a;color:#e0f7e6}
+.felt-action-controls .raise-action{background:linear-gradient(135deg,#f3b3a0,#d85056);border:1px solid #ffc1ad;color:#270d0f;box-shadow:0 8px 22px #d64a4b25}
+.felt-action-controls .raise-action:not(:disabled){box-shadow:0 0 0 1px #ffd1b9a1,0 8px 24px #c941492c}
+.felt-action-controls .allin-action{background:linear-gradient(145deg,#2a1c1c,#170e10);border:1px solid #73504a;color:#f4e5dc}
+.felt-raise-control{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:126px;padding:9px 11px 8px;border:1px solid #63443c;border-radius:13px;background:linear-gradient(145deg,#171011,#0b0809)}
+.raise-control-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.raise-control-top>label{font-size:9px;letter-spacing:.13em;color:#e0b99b;font-weight:1000;white-space:nowrap}
+.raise-entry{display:flex;align-items:center;gap:7px;min-width:0}
+.raise-entry input{width:100%;min-width:50px;max-width:128px;background:#080607;border:1px solid #785148;border-radius:8px;color:#fff0e5;padding:7px 8px;font-size:14px;font-weight:950;outline:none}
+.raise-entry input:focus{border-color:#e8b27e;box-shadow:0 0 0 3px #e4a96d20}
+.raise-entry span{font-size:8px;color:#9b8178;font-weight:950;letter-spacing:.1em}
+.raise-entry strong{display:none}
+.felt-raise-control input[type=range]{width:100%;height:5px;margin:7px 0 2px;accent-color:#e65c5d;cursor:pointer}
+.felt-raise-control input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:50%;background:linear-gradient(145deg,#ffe0b8,#c98b57);border:2px solid #fff0dc;box-shadow:0 2px 7px #0009}
+.felt-raise-control input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:linear-gradient(145deg,#ffe0b8,#c98b57);border:2px solid #fff0dc;box-shadow:0 2px 7px #0009}
+.felt-raise-control .raise-limits{display:flex;justify-content:space-between;font-size:8px;color:#9a8178}
+.raise-presets{display:grid;gap:5px;margin-top:7px}
+.raise-presets.preflop-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+.raise-presets.postflop-presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.preset-btn{min-width:0;min-height:31px;padding:4px 3px;border-radius:8px;border:1px solid #66423d;background:linear-gradient(145deg,#211516,#120c0d);color:#e5c8b6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:8px;line-height:1.05;font-weight:950;letter-spacing:.03em;cursor:pointer;transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+.preset-btn strong{font-size:9px;color:#fff0e5;font-weight:1000}
+.preset-btn:hover:not(:disabled){transform:translateY(-2px);border-color:#e5b17c;box-shadow:0 5px 12px #0008}
+.preset-btn.selected{background:linear-gradient(145deg,#4b2825,#261314);border-color:#e7b37e;box-shadow:inset 0 0 0 1px #e6b17b44,0 0 12px #d88c5c1e}
+.preset-btn:disabled{opacity:.36;cursor:not-allowed}
+@keyframes feltSeatPulse{0%,100%{box-shadow:0 0 0 2px #e9b16d88,0 0 18px #e99e5a38,0 10px 28px #000b}50%{box-shadow:0 0 0 3px #ffd69dbb,0 0 36px #eea65c88,0 10px 28px #000b}}
+.playing-mode .seat.active{animation:feltSeatPulse 1.9s ease-in-out infinite}
+@keyframes feltPotPulse{0%{transform:scale(.94);filter:brightness(1)}45%{transform:scale(1.08);filter:brightness(1.35)}100%{transform:scale(1);filter:brightness(1)}}
+.pot-amount.pot-change{animation:feltPotPulse .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes feltChipSettle{0%{transform:translateY(-14px) scale(.75);opacity:0}70%{transform:translateY(2px) scale(1.07);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes feltChipTravel{0%{transform:translate(0,0) scale(1.1) rotate(0);opacity:1}72%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.58) rotate(250deg);opacity:0}}
+.table-chip-flight{animation:feltChipTravel .82s cubic-bezier(.18,.72,.23,1) forwards}
+@keyframes feltCardReveal{0%{opacity:0;transform:translateY(-20px) rotateY(80deg) scale(.78);filter:brightness(1.8)}70%{transform:translateY(2px) rotateY(-8deg) scale(1.035)}100%{opacity:1;transform:translateY(0) rotateY(0) scale(1);filter:brightness(1)}}
+.playing-mode .board .new-card{animation:feltCardReveal .58s cubic-bezier(.16,.82,.2,1) both}
+@keyframes feltActionGlow{0%,100%{box-shadow:0 0 0 1px #e3ad7940,0 8px 20px #0006}50%{box-shadow:0 0 0 2px #f1c28b7a,0 0 22px #d75b4b24,0 8px 20px #0006}}
+.playing-mode .action-panel.is-your-turn .action-live-mark{animation:feltActionGlow 1.8s ease-in-out infinite}
+@media(min-width:1200px){
+ .playing-mode .topbar{padding-left:34px;padding-right:34px}
+ .playing-mode .action-panel.felt-actions{padding:13px 15px 14px}
+ .playing-mode .action-header{margin-bottom:9px}
+ .playing-mode .felt-action-controls{grid-template-columns:minmax(82px,.68fr) minmax(88px,.75fr) minmax(350px,3.05fr) minmax(90px,.78fr) minmax(90px,.78fr);gap:10px}
+ .playing-mode .felt-action-controls .action-btn{min-height:130px;font-size:14px}
+ .playing-mode .felt-raise-control{min-height:130px;padding:9px 11px}
+}
+@media(max-width:1199px) and (min-width:701px){
+ .playing-mode #tableLayout{grid-template-columns:minmax(0,1fr) 270px;gap:10px}
+ .playing-mode .felt-action-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .playing-mode .felt-raise-control{grid-column:span 2;grid-row:1}
+ .playing-mode .felt-action-controls .action-btn{min-height:56px}
+}
+@media(max-width:1050px) and (min-width:701px){
+ .playing-mode #tableLayout{grid-template-columns:minmax(0,1fr);overflow:auto}
+ .playing-mode .side-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:auto;overflow:visible}
+ .playing-mode .felt-action-controls{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .playing-mode .felt-raise-control{grid-column:span 3;grid-row:auto}
+ .playing-mode .felt-action-controls .action-btn{min-height:80px}
+}
+@media(max-width:700px){
+ .playing-mode .topbar{display:none}
+ .playing-mode #roomView{padding-top:calc(5px + env(safe-area-inset-top,0px))}
+ .playing-mode .room-head{margin-bottom:5px}
+ .playing-mode .room-name{font-size:16px}
+ .playing-mode .action-panel.felt-actions{padding:7px;border-radius:13px}
+ .playing-mode .action-header{min-height:29px;margin-bottom:5px;gap:5px}
+ .playing-mode .action-live-mark{height:23px}
+ .playing-mode .action-header .turn-title{font-size:10px}
+ .playing-mode .action-header .decision-call{font-size:7px;margin-top:2px}
+ .playing-mode .action-header .call-info{font-size:7px;padding:5px 7px}
+ .playing-mode .felt-action-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .playing-mode .felt-action-controls .action-btn{min-height:38px;padding:8px 5px;font-size:10px;border-radius:9px}
+ .playing-mode .felt-raise-control{grid-column:1/-1;grid-row:1;min-height:0;padding:6px 7px}
+ .playing-mode .raise-control-top>label{font-size:7px}
+ .playing-mode .raise-entry input{max-width:90px;padding:4px 6px;font-size:11px}
+ .playing-mode .raise-entry span{font-size:7px}
+ .playing-mode .felt-raise-control input[type=range]{margin:5px 0 1px}
+ .playing-mode .felt-raise-control .raise-limits{font-size:7px}
+ .playing-mode .raise-presets{margin-top:5px;gap:4px}
+ .playing-mode .preset-btn{min-height:27px;font-size:7px;padding:3px 2px}
+ .playing-mode .preset-btn strong{font-size:8px}
+ .playing-mode .side-panel{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .playing-mode .seat.active,.playing-mode .action-live-mark,.pot-amount.pot-change{animation:none!important}
+ .table-chip-flight,.playing-mode .board .new-card,.playing-mode .poker-chip{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -393,24 +546,38 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
           </div>
         </div>
         <div class="result-banner hidden" id="resultBanner"></div>
-        <div class="action-panel" id="actionPanel">
-          <div class="decision-strip stake-action-head">
-            <div class="decision-hand-wrap">
-              <div class="decision-hand-label">YOUR CARDS</div>
-              <div class="decision-hand" id="decisionHand"><span class="hand-placeholder">Cards dealt at hand start</span></div>
-            </div>
-            <div class="decision-meta">
-              <div class="action-top"><div class="turn-title" id="turnTitle">Venter på bordet</div><div class="call-info" id="callInfo">—</div></div>
+        <div class="action-panel felt-actions" id="actionPanel">
+          <div class="action-header">
+            <div class="action-header-main"><span class="action-live-mark"></span><div class="action-header-copy">
+              <div class="turn-title" id="turnTitle">Venter på bordet</div>
               <div class="decision-call" id="decisionCall">Waiting for the hand…</div>
-            </div>
+              <div class="decision-hand hidden" id="decisionHand" aria-hidden="true"></div>
+            </div></div>
+            <div class="call-info" id="callInfo">—</div>
           </div>
-          <div class="action-controls stake-action-controls">
-            <button class="btn btn-danger" id="foldBtn" onclick="sendAction('fold')" disabled>Fold</button>
-            <button class="btn btn-secondary" id="checkFoldBtn" onclick="sendCheckFold()" disabled>Check / Fold</button>
-            <button class="btn btn-secondary" id="callAnyBtn" onclick="sendAction('check-call')" disabled>Call Any</button>
-            <div class="raise-control"><div class="raise-row"><label for="raiseInput" id="raiseLabel">BET / RAISE TO</label><strong id="raiseValue">20</strong></div><div class="raise-input-row"><input type="number" id="raiseInput" min="10" max="1000" value="20" inputmode="numeric" aria-label="Raise-beløp" oninput="updateRaiseFromInput()" onblur="commitRaiseInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();commitRaiseInput();}"><span>CHIPS</span></div><input type="range" id="raiseSlider" min="10" max="1000" value="20" oninput="updateRaiseFromSlider()"><div class="raise-limits"><span id="raiseMin">Min 10</span><span id="raiseMax">Max 1 000</span></div></div>
-            <button class="btn btn-primary" id="raiseBtn" onclick="sendRaise()" disabled>Raise</button>
-            <button class="btn btn-secondary" id="allInBtn" onclick="sendAction('all-in')" disabled>All-in</button>
+          <div class="action-controls felt-action-controls">
+            <button class="btn btn-danger action-btn fold-action" id="foldBtn" onclick="sendAction('fold')" disabled>Fold</button>
+            <button class="btn btn-secondary action-btn check-action" id="checkBtn" onclick="sendAction('check-call')" disabled>Check</button>
+            <button class="btn btn-secondary action-btn call-action hidden" id="callBtn" onclick="sendAction('check-call')" disabled>Call</button>
+            <div class="raise-control felt-raise-control">
+              <div class="raise-control-top"><label for="raiseInput" id="raiseLabel">RAISE TO</label><div class="raise-entry">
+                <input type="number" id="raiseInput" min="10" max="1000" value="20" inputmode="numeric" aria-label="Raise-beløp" oninput="updateRaiseFromInput()" onblur="commitRaiseInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();commitRaiseInput();}">
+                <span>CHIPS</span><strong id="raiseValue">20</strong>
+              </div></div>
+              <input type="range" id="raiseSlider" min="10" max="1000" value="20" oninput="updateRaiseFromSlider()">
+              <div class="raise-limits"><span id="raiseMin">Min 10</span><span id="raiseMax">Max 1 000</span></div>
+              <div class="raise-presets preflop-presets" id="preflopPresets">
+                <button type="button" class="preset-btn" id="preset25Btn" onclick="setRaisePreset('bb',2.5,this)"><span>2.5 BB</span><strong id="preset25Value">—</strong></button>
+                <button type="button" class="preset-btn" id="preset3Btn" onclick="setRaisePreset('bb',3,this)"><span>3 BB</span><strong id="preset3Value">—</strong></button>
+              </div>
+              <div class="raise-presets postflop-presets hidden" id="postflopPresets">
+                <button type="button" class="preset-btn" id="preset33Btn" onclick="setRaisePreset('pot',0.33,this)"><span>33% POT</span><strong id="preset33Value">—</strong></button>
+                <button type="button" class="preset-btn" id="preset50Btn" onclick="setRaisePreset('pot',0.5,this)"><span>50% POT</span><strong id="preset50Value">—</strong></button>
+                <button type="button" class="preset-btn" id="preset75Btn" onclick="setRaisePreset('pot',0.75,this)"><span>75% POT</span><strong id="preset75Value">—</strong></button>
+              </div>
+            </div>
+            <button class="btn btn-primary action-btn raise-action" id="raiseBtn" onclick="sendRaise()" disabled>Raise</button>
+            <button class="btn btn-secondary action-btn allin-action" id="allInBtn" onclick="sendAction('all-in')" disabled>All-in</button>
           </div>
         </div>
       </div>
@@ -624,11 +791,6 @@ function sendAction(type) {
     else playSound(type === 'fold' ? 'fold' : type === 'all-in' ? 'raise' : 'chip');
   });
 }
-function sendCheckFold() {
-  if (!privateState?.canAct) return;
-  const toCall = Number(privateState.toCall || 0);
-  sendAction(toCall > 0 ? 'fold' : 'check-call');
-}
 function sendRaise() {
   commitRaiseInput();
   const target = Number($('raiseInput').value || $('raiseSlider').value);
@@ -825,8 +987,14 @@ function renderRoom(previous, snapshot) {
     return;
   }
   renderSeats();
+  const oldPotValue = previous ? Number(previous.pot || 0) : null;
   $('potAmount').textContent = fmt(snapshot.pot);
-  $('sidePot').textContent = fmt(snapshot.pot);
+  if (oldPotValue !== null && oldPotValue !== Number(snapshot.pot || 0)) {
+    const potEl = $('potAmount');
+    potEl.classList.remove('pot-change');
+    void potEl.offsetWidth;
+    potEl.classList.add('pot-change');
+  }
   $('tableStatus').textContent = `${String(snapshot.round).toUpperCase()}  ·  ${snapshot.players.length} PLAYERS  ·  BLINDS ${fmt(snapshot.config.smallBlind)} / ${fmt(snapshot.config.bigBlind)}`;
   renderActionClock(snapshot);
   const actingPlayer = snapshot.players.find((p) => p.id === snapshot.turnPlayerId);
@@ -875,32 +1043,73 @@ function renderActions() {
   const canAct = !!privateState.canAct;
   const toCall = Number(privateState.toCall || 0);
   $('myCall').textContent = fmt(toCall);
-  $('callInfo').textContent = canAct ? (toCall > 0 ? `To call: ${fmt(toCall)}` : 'No bet to call') : 'Action follows turn order';
+  $('callInfo').textContent = canAct ? (toCall > 0 ? `TO CALL · ${fmt(toCall)}` : 'NO BET TO CALL') : 'ACTION FOLLOWS TURN ORDER';
   const myCards = privateState.hand || [];
-  $('decisionHand').innerHTML = myCards.length === 2 ? myCards.map((card, i) => cardHTML(card, false, `decision-card card-delay-${i}`)).join('') : '<span class="hand-placeholder">Cards dealt at hand start</span>';
+  $('decisionHand').innerHTML = myCards.length === 2 ? myCards.map((card, i) => cardHTML(card, false, `decision-card card-delay-${i}`)).join('') : '';
   renderSeats();
   $('actionPanel').classList.toggle('is-your-turn', canAct);
-  $('decisionCall').textContent = canAct ? (toCall > 0 ? `YOUR MOVE · CALL ${fmt(toCall)} OR RAISE` : 'YOUR MOVE · CHECK OR BET') : (room.handOver ? 'HAND COMPLETE' : 'WAITING FOR YOUR TURN');
+  $('decisionCall').textContent = canAct ? (toCall > 0 ? `CALL ${fmt(toCall)} OR RAISE` : 'CHECK OR BET') : (room.handOver ? 'HAND COMPLETE' : 'WAITING FOR ACTION');
   $('turnTitle').innerHTML = canAct ? '<span>YOUR TURN</span> · Choose your action' : (room.handOver ? 'Hand complete' : room.turnPlayerId ? `Waiting for ${escapeHTML(room.players.find((p) => p.id === room.turnPlayerId)?.name || 'player')}` : 'Waiting for table');
   $('foldBtn').disabled = !canAct;
-  $('checkFoldBtn').disabled = !canAct;
-  $('checkFoldBtn').textContent = toCall > 0 ? 'Check / Fold' : 'Check';
-  $('callAnyBtn').disabled = !canAct || toCall <= 0;
-  $('callAnyBtn').textContent = toCall > 0 ? `Call Any · ${fmt(toCall)}` : 'Call Any';
+  $('checkBtn').classList.toggle('hidden', toCall > 0);
+  $('callBtn').classList.toggle('hidden', toCall <= 0);
+  $('checkBtn').disabled = !canAct;
+  $('callBtn').disabled = !canAct;
+  $('callBtn').textContent = `Call ${fmt(toCall)}`;
+
   const canRaise = !!privateState.canRaise;
   const maxTo = Math.max(1, Number(privateState.maxTo || 1));
   const minTo = Math.min(maxTo, Math.max(1, Number(privateState.minTo || 1)));
-  const slider = $('raiseSlider'); slider.min = minTo; slider.max = maxTo; slider.step = 1;
+  const slider = $('raiseSlider');
+  slider.min = minTo; slider.max = maxTo; slider.step = 1;
   const defaultTarget = room.currentBet === 0 ? room.config.bigBlind : room.currentBet + room.minRaise;
-  slider.value = Math.min(maxTo, Math.max(minTo, Number(slider.value) || defaultTarget)); slider.disabled = !canAct || !canRaise;
-  $('raiseInput').min = String(minTo); $('raiseInput').max = String(maxTo); $('raiseInput').value = String(Number(slider.value)); $('raiseInput').disabled = !canAct || !canRaise;
+  const selectedTarget = Math.min(maxTo, Math.max(minTo, Number(slider.value) || defaultTarget));
+  slider.value = String(selectedTarget);
+  slider.disabled = !canAct || !canRaise;
+  $('raiseInput').min = String(minTo);
+  $('raiseInput').max = String(maxTo);
+  $('raiseInput').value = String(selectedTarget);
+  $('raiseInput').disabled = !canAct || !canRaise;
   $('raiseLabel').textContent = room.currentBet === 0 ? 'BET TO' : 'RAISE TO';
-  $('raiseMin').textContent = `Min ${fmt(minTo)}`; $('raiseMax').textContent = `Max ${fmt(maxTo)}`;
-  $('raiseValue').textContent = fmt(Number(slider.value));
+  $('raiseMin').textContent = `Min ${fmt(minTo)}`;
+  $('raiseMax').textContent = `Max ${fmt(maxTo)}`;
+  $('raiseValue').textContent = fmt(selectedTarget);
   $('raiseBtn').disabled = !canAct || !canRaise;
-  $('raiseBtn').textContent = maxTo < Number(privateState.minTo || 0) ? 'All-in' : (room.currentBet === 0 ? 'Bet' : 'Raise');
+  $('raiseBtn').textContent = room.currentBet === 0 ? 'Bet' : 'Raise';
   const allInCan = canAct && (maxTo <= room.currentBet || (canRaise && !privateState.raiseLocked));
   $('allInBtn').disabled = !allInCan;
+
+  const isPreflop = room.round === 'preflop';
+  $('preflopPresets').classList.toggle('hidden', !isPreflop);
+  $('postflopPresets').classList.toggle('hidden', isPreflop);
+  const setPresetValue = (buttonId, valueId, rawTarget) => {
+    const target = Math.round(rawTarget);
+    const usable = Number.isFinite(target) && target >= minTo && target <= maxTo;
+    $(valueId).textContent = fmt(target);
+    $(buttonId).disabled = !canAct || !canRaise || !usable;
+  };
+  const bigBlind = Math.max(1, Number(room.config.bigBlind || 1));
+  setPresetValue('preset25Btn', 'preset25Value', bigBlind * 2.5);
+  setPresetValue('preset3Btn', 'preset3Value', bigBlind * 3);
+  const potAfterCall = Math.max(0, Number(room.pot || 0) + toCall);
+  setPresetValue('preset33Btn', 'preset33Value', room.currentBet + Math.round(potAfterCall * 0.33));
+  setPresetValue('preset50Btn', 'preset50Value', room.currentBet + Math.round(potAfterCall * 0.5));
+  setPresetValue('preset75Btn', 'preset75Value', room.currentBet + Math.round(potAfterCall * 0.75));
+}
+function setRaisePreset(mode, size, button) {
+  if (!room || !privateState?.canAct || !privateState.canRaise) return;
+  const maxTo = Math.max(1, Number(privateState.maxTo || 1));
+  const minTo = Math.min(maxTo, Math.max(1, Number(privateState.minTo || 1)));
+  const toCall = Math.max(0, Number(privateState.toCall || 0));
+  const rawTarget = mode === 'bb'
+    ? Number(room.config.bigBlind || 1) * Number(size)
+    : Number(room.currentBet || 0) + (Number(room.pot || 0) + toCall) * Number(size);
+  const target = Math.round(Math.max(minTo, Math.min(maxTo, rawTarget)));
+  $('raiseSlider').value = String(target);
+  $('raiseInput').value = String(target);
+  $('raiseValue').textContent = fmt(target);
+  document.querySelectorAll('.preset-btn').forEach((item) => item.classList.remove('selected'));
+  if (button) button.classList.add('selected');
 }
 function updateRaiseFromSlider() { const value = Number($('raiseSlider').value); $('raiseInput').value = String(value); $('raiseValue').textContent = fmt(value); }
 function updateRaiseFromInput() { const input = $('raiseInput'); const slider = $('raiseSlider'); if (input.value.trim() === '') return; const value = Math.floor(Number(input.value)); const min = Number(slider.min); const max = Number(slider.max); if (!Number.isFinite(value) || value < min || value > max) return; slider.value = String(value); $('raiseValue').textContent = fmt(value); }
