@@ -849,6 +849,106 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
 @media screen and (min-width:701px){
   body.playing-mode #tableLayout.hidden{display:none!important}
 }
+
+/* DESKTOP UNLOCK — never trap wheel/page scrolling in the poker room */
+@media screen and (min-width:701px){
+  html:has(body.playing-mode){
+    height:auto!important;min-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior-y:auto!important;
+  }
+  body.playing-mode{
+    display:block!important;width:100%!important;
+    height:auto!important;min-height:100vh!important;max-height:none!important;
+    margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+    overscroll-behavior-y:auto!important;touch-action:pan-y!important;
+  }
+  body.playing-mode .shell{
+    display:block!important;width:100%!important;max-width:none!important;
+    height:auto!important;min-height:100vh!important;max-height:none!important;
+    margin:0 auto!important;padding:0 clamp(12px,1.4vw,22px) 32px!important;
+    overflow:visible!important;
+  }
+  body.playing-mode .topbar{
+    position:sticky!important;top:0!important;left:auto!important;right:auto!important;
+    display:flex!important;flex:0 0 48px!important;
+    width:100%!important;height:48px!important;min-height:48px!important;
+    margin:0 0 8px!important;padding:0 8px!important;z-index:100!important;
+  }
+  body.playing-mode #roomView{
+    position:relative!important;inset:auto!important;z-index:auto!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:100%!important;max-width:none!important;
+    height:auto!important;min-height:calc(100vh - 56px)!important;max-height:none!important;
+    margin:0!important;padding:8px 0 24px!important;box-sizing:border-box!important;
+    overflow:visible!important;overscroll-behavior:auto!important;
+  }
+  body.playing-mode #roomView.hidden{display:none!important}
+  body.playing-mode .room-head{
+    position:relative!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    flex:0 0 auto!important;width:100%!important;height:auto!important;
+    min-height:42px!important;margin:0 0 8px!important;
+    overflow:visible!important;
+  }
+  body.playing-mode #tableLayout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) clamp(205px,18vw,270px)!important;
+    grid-template-rows:auto!important;align-items:start!important;
+    flex:0 0 auto!important;width:100%!important;height:auto!important;
+    min-width:0!important;min-height:0!important;max-height:none!important;
+    margin:0!important;overflow:visible!important;
+  }
+  body.playing-mode #tableLayout.hidden{display:none!important}
+  body.playing-mode #tableLayout>.main-col{
+    position:relative!important;display:grid!important;
+    grid-template-rows:auto auto auto!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:8px!important;width:100%!important;height:auto!important;
+    min-width:0!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;
+  }
+  body.playing-mode .table-card{
+    display:block!important;width:100%!important;height:auto!important;
+    min-width:0!important;min-height:0!important;max-height:none!important;
+    padding:7px!important;overflow:hidden!important;
+  }
+  body.playing-mode .table-wrap{
+    position:relative!important;display:block!important;
+    width:100%!important;height:clamp(430px,52vh,610px)!important;
+    min-height:430px!important;max-height:610px!important;
+    flex:none!important;overflow:hidden!important;touch-action:pan-y!important;
+  }
+  body.playing-mode .side-panel{
+    position:relative!important;top:auto!important;
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+    gap:8px!important;align-self:start!important;
+  }
+  body.playing-mode .side-card{
+    flex:0 0 auto!important;width:100%!important;overflow:visible!important;
+  }
+  body.playing-mode .history{
+    max-height:220px!important;overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+  }
+  body.playing-mode .result-banner{
+    position:relative!important;inset:auto!important;
+    left:auto!important;top:auto!important;transform:none!important;
+    display:block!important;width:100%!important;max-width:none!important;
+    height:auto!important;max-height:none!important;
+    flex:0 0 auto!important;margin:0!important;overflow:visible!important;
+  }
+  body.playing-mode .action-panel.felt-actions{
+    position:relative!important;inset:auto!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;flex:0 0 auto!important;
+    margin:0!important;overflow:visible!important;
+  }
+  body.playing-mode .footer-note{display:none}
+}
+
 </style>
 </head>
 <body>
