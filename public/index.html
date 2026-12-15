@@ -265,6 +265,59 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
 #callAnyBtn:not(:disabled){box-shadow:inset 0 0 0 1px #b8e86a2b}
 @media(max-width:1050px){.stake-action-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.stake-action-controls .raise-control{grid-column:1/-1;grid-row:1}.stake-action-controls #foldBtn{grid-column:auto}}
 @media(max-width:700px){.stake-action-head{align-items:center;gap:10px}.stake-action-head .decision-hand-wrap{min-width:94px}.stake-action-head .decision-hand .playing-card{width:29px;height:41px}.stake-action-controls{grid-template-columns:1fr 1fr}.stake-action-controls .raise-control{grid-column:1/-1;grid-row:1}.stake-action-controls #foldBtn{grid-column:auto}.stake-action-controls .btn{min-height:44px;font-size:11px;padding:10px 6px}}
+
+/* Desktop-first poker room: give the table room to breathe on PC */
+@media (min-width:1200px){
+  .shell{max-width:1720px;padding:22px 30px 42px}
+  .topbar{margin-bottom:28px}
+  .room-head{margin-bottom:20px}
+  .layout{grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+  .main-col{min-width:0}
+  .table-card{padding:18px;border-radius:24px}
+  .table-wrap{height:clamp(560px,calc(100vh - 255px),780px);min-height:560px;border-radius:20px}
+  .poker-table{width:86%;height:76%;border-width:13px}
+  .poker-table:before{inset:15px}
+  .table-center{width:min(500px,66%);top:50%}
+  .pot-kicker{font-size:10px}
+  .pot-amount{font-size:clamp(38px,3.2vw,56px);margin:7px 0}
+  .board{gap:9px;min-height:88px;margin:10px 0 12px}
+  .board .playing-card{width:57px;height:81px;border-radius:9px}
+  .board .playing-card .rank{font-size:21px}
+  .board .playing-card .suit{font-size:23px}
+  .seat{width:clamp(150px,11vw,184px);padding:11px 13px 10px;border-radius:16px}
+  .seat-avatar{width:38px;height:38px;font-size:23px}
+  .seat-name{font-size:12px;max-width:112px}
+  .seat-stack{font-size:11px}
+  .seat-cards{min-height:57px;gap:8px;margin-top:8px}
+  .seat-cards .playing-card{width:39px;height:54px}
+  .seat-cards .playing-card .rank{font-size:15px}
+  .seat-cards .playing-card .suit{font-size:17px}
+  .seat.me .seat-cards .my-table-card{width:43px;height:60px}
+  .seat-bet{bottom:-25px;padding:4px 10px;font-size:10px}
+  .side-panel{gap:14px}
+  .side-card{padding:19px;border-radius:18px}
+  .side-card h3{font-size:12px;margin-bottom:15px}
+  .stat-row{font-size:12px;padding:10px 0}
+  .player-row{font-size:12px;gap:10px}
+  .player-row .avatar-mini{width:31px;height:31px}
+  .history{max-height:310px}
+  .history-line{font-size:11px}
+  .action-panel{margin-top:16px;padding:18px 20px;border-radius:20px}
+  .stake-action-head{padding:11px 15px;margin-bottom:12px}
+  .stake-action-head .decision-hand-wrap{min-width:140px}
+  .stake-action-head .decision-hand .playing-card{width:42px;height:58px}
+  .stake-action-controls{grid-template-columns:minmax(90px,.8fr) minmax(120px,1fr) minmax(120px,1fr) minmax(250px,2fr) minmax(90px,.85fr) minmax(90px,.85fr);gap:11px}
+  .stake-action-controls .btn{min-height:56px;font-size:13px}
+  .stake-action-controls .raise-control{padding:10px 13px}
+  .raise-input-row input{padding:9px 11px;font-size:15px}
+  .room-message{font-size:12px}
+}
+@media (min-width:1600px){
+  .layout{grid-template-columns:minmax(0,1fr) 320px;gap:22px}
+  .table-wrap{height:clamp(650px,calc(100vh - 245px),850px)}
+  .poker-table{width:84%;height:77%}
+  .seat{width:184px}
+}
 </style>
 </head>
 <body>
