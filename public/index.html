@@ -192,6 +192,49 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
 .board .board-slot{background:linear-gradient(145deg,#3c1b20,#241013);border:1px dashed #e1b39a66;box-shadow:inset 0 0 12px #0008,0 4px 10px #0007}
 @media(max-width:700px){.poker-chip{width:23px;height:23px;margin-left:-7px}.poker-chip i{inset:4px}.poker-chip i:after{font-size:6px}.chip-stack{height:29px}.avatar-upload{font-size:10px}.playing-card{z-index:1}}
 
+
+/* FELT 1.4 — cinematic betting, proper pot stacks, hole cards on the felt */
+.decision-hand-wrap{display:none!important}
+.decision-strip{min-height:58px}
+.decision-meta{width:100%}
+.seat-cards{position:relative;min-height:52px;margin-top:8px;gap:7px;perspective:500px}
+.seat-cards .playing-card{width:35px;height:49px;border-radius:6px;box-shadow:0 5px 12px #000b,0 0 0 1px #e7c7a5;transform:rotate(-5deg) translateY(2px)}
+.seat-cards .playing-card + .playing-card{transform:rotate(5deg) translateY(-1px)}
+.seat-cards .playing-card .rank{font-size:14px}.seat-cards .playing-card .suit{font-size:15px}
+.seat.me .seat-cards .my-table-card{width:39px;height:55px;box-shadow:0 7px 16px #000d,0 0 0 1px #f1d6b6,0 0 16px #e5a17e42;animation:holeCardReveal .55s cubic-bezier(.16,.9,.25,1) both}
+.seat.me .seat-cards .my-card-1{transform:rotate(-8deg) translateY(1px)}
+.seat.me .seat-cards .my-card-2{transform:rotate(8deg) translateY(-2px);animation-delay:.12s}
+@keyframes holeCardReveal{from{opacity:0;transform:translateY(18px) rotate(0) scale(.7)}to{opacity:1}}
+.pot-chips{height:auto;min-height:42px;max-width:100%;margin:5px auto 9px;overflow:visible}
+.pot-chip-field{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:40px;max-width:100%;padding:0 10px;filter:drop-shadow(0 7px 5px #000b)}
+.pot-chip-field .poker-chip{width:27px;height:27px;margin-left:-8px;flex:0 0 27px;transform:translate(var(--pile-x),calc(var(--pile-y) * -1px + var(--chip-index) * -.15px));}
+.pot-chip-field .poker-chip i:after{font-size:7px}
+.table-chip-flight{position:absolute;z-index:20;left:var(--sx);top:var(--sy);width:25px;height:25px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;opacity:0;animation:casinoChipPush .82s cubic-bezier(.18,.72,.22,1) var(--chip-delay,0ms) forwards;filter:drop-shadow(0 5px 4px #000b)}
+.table-chip-flight i{position:absolute;inset:0;border:4px solid #211413;border-radius:50%;background:repeating-conic-gradient(from 0deg,#f1dfca 0 12deg,#a52c37 12deg 24deg);box-shadow:inset 0 0 0 1px #fff8,0 2px 0 #100707}
+.table-chip-flight.chip-black i{background:repeating-conic-gradient(#d5c2ae 0 12deg,#171314 12deg 24deg)}
+.table-chip-flight.chip-ivory i{background:repeating-conic-gradient(#a52c37 0 12deg,#f0e5d2 12deg 24deg)}
+.table-chip-flight.chip-blue i{background:repeating-conic-gradient(#e8d7c3 0 12deg,#315b7d 12deg 24deg)}
+.table-chip-flight.collecting{animation:casinoChipCollect 1s cubic-bezier(.12,.72,.2,1) var(--chip-delay,0ms) forwards}
+@keyframes casinoChipPush{0%{opacity:0;transform:translate(0,0) rotate(-30deg) scale(.65)}12%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(420deg) scale(.82)}}
+@keyframes casinoChipCollect{0%{opacity:0;transform:translate(0,0) scale(.75)}12%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(540deg) scale(.7)}}
+.chip-flight-label{position:absolute;z-index:21;transform:translate(-50%,-34px);padding:3px 8px;border:1px solid #e6b79c;border-radius:999px;background:#170c0ceF;color:#ffe6d5;font-size:10px;font-weight:1000;pointer-events:none;animation:betLabel .9s ease-out forwards;text-shadow:0 1px 4px #000}
+@keyframes betLabel{0%{opacity:0;transform:translate(-50%,-12px) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-46px) scale(1.05)}}
+.action-announcement.show{animation:announcementImpact .38s cubic-bezier(.16,.9,.25,1)}
+@keyframes announcementImpact{0%{filter:blur(4px);transform:translate(-50%,-24px) scale(.82)}70%{transform:translate(-50%,3px) scale(1.04)}100%{filter:blur(0);transform:translate(-50%,0) scale(1)}}
+.seat.active{animation:activePulse 1s ease-in-out infinite,seatPressure .9s ease-in-out infinite}
+@keyframes seatPressure{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+@media(max-width:700px){
+ .seat-cards{min-height:39px;margin-top:5px;gap:4px}
+ .seat-cards .playing-card{width:25px;height:35px}
+ .seat-cards .playing-card .rank{font-size:10px}.seat-cards .playing-card .suit{font-size:11px}
+ .seat.me .seat-cards .my-table-card{width:28px;height:39px}
+ .pot-chip-field{min-height:29px;padding:0 6px}
+ .pot-chip-field .poker-chip{width:20px;height:20px;flex-basis:20px;margin-left:-7px;border-width:2px}
+ .pot-chip-field .poker-chip i{inset:3px}
+ .pot-chip-field .poker-chip i:after{font-size:5px}
+}
+@media(prefers-reduced-motion:reduce){.table-chip-flight,.chip-flight-label,.action-announcement.show,.seat.active{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -534,8 +577,8 @@ function renderSeats() {
     const pos = seatCoordinates(index, players.length, ownIndex);
     const isMe = player.id === me.playerId;
     const isTurn = player.id === room.turnPlayerId;
-    const cards = isMe ? [] : (player.revealedHand || []); // Own cards live in the decision strip, not over the community board.
-    const cardMarkup = cards.length ? cards.map((card) => cardHTML(card, false)).join('') : player.inHand && !player.folded ? cardHTML(null, true) + cardHTML(null, true) : '';
+    const cards = isMe ? (privateState?.hand || []) : (player.revealedHand || []);
+    const cardMarkup = cards.length === 2 ? cards.map((card, i) => cardHTML(card, false, isMe ? `my-table-card my-card-${i + 1}` : '')).join('') : player.inHand && !player.folded ? cardHTML(null, true) + cardHTML(null, true) : '';
     const markers = [
       player.dealer ? '<span class="role-marker dealer-marker" title="Dealer button" aria-label="Dealer button"><b>D</b></span>' : '',
       player.smallBlind ? '<span class="role-marker small-blind-marker" title="Small blind" aria-label="Small blind"><b>SB</b></span>' : '',
@@ -552,19 +595,37 @@ function renderSeats() {
     </div>`;
   }).join('');
 }
-function addChipFlight(playerId, amount = null) {
+function addChipFlight(playerId, amount = null, mode = 'push') {
   const index = room.players.findIndex((p) => p.id === playerId);
   const ownIndex = Math.max(0, room.players.findIndex((p) => p.id === me.playerId));
   if (index < 0) return;
   const pos = seatCoordinates(index, room.players.length, ownIndex);
-  const el = document.createElement('div');
-  el.className = 'table-chip-flight';
   const bounds = $('tableWrap').getBoundingClientRect();
-  el.style.setProperty('--sx', pos.x + '%'); el.style.setProperty('--sy', pos.y + '%');
-  el.style.setProperty('--dx', ((50 - pos.x) * bounds.width / 100) + 'px'); el.style.setProperty('--dy', ((50 - pos.y) * bounds.height / 100) + 'px');
-  el.innerHTML = `<span class="chip-flight-icon" aria-hidden="true"></span> ${amount === null ? 'CHIPS' : `+${fmt(amount)}`}`;
-  $('tableWrap').appendChild(el);
-  setTimeout(() => el.remove(), 720);
+  const targetX = mode === 'collect' ? 50 : 50;
+  const targetY = mode === 'collect' ? 52 : 54;
+  const startX = mode === 'collect' ? 50 + (Math.random() * 10 - 5) : pos.x;
+  const startY = mode === 'collect' ? 54 + (Math.random() * 6 - 3) : pos.y;
+  const count = Math.min(12, Math.max(3, Math.ceil((Number(amount) || 1) / Math.max(1, room.config.bigBlind))));
+  const palette = ['chip-red','chip-black','chip-ivory','chip-red','chip-black'];
+  for (let i = 0; i < count; i += 1) {
+    const el = document.createElement('div');
+    el.className = 'table-chip-flight ' + (mode === 'collect' ? 'collecting' : 'pushing') + ' ' + palette[i % palette.length];
+    el.style.setProperty('--sx', startX + '%'); el.style.setProperty('--sy', startY + '%');
+    el.style.setProperty('--dx', ((targetX - startX) * bounds.width / 100 + (Math.random() * 42 - 21)) + 'px');
+    el.style.setProperty('--dy', ((targetY - startY) * bounds.height / 100 + (Math.random() * 22 - 11)) + 'px');
+    el.style.setProperty('--chip-delay', (i * 28) + 'ms');
+    el.innerHTML = '<i aria-hidden="true"></i>';
+    $('tableWrap').appendChild(el);
+    setTimeout(() => el.remove(), mode === 'collect' ? 1050 : 850);
+  }
+  if (mode === 'push') {
+    const label = document.createElement('div');
+    label.className = 'chip-flight-label';
+    label.style.left = pos.x + '%'; label.style.top = pos.y + '%';
+    label.textContent = amount === null ? 'CHIPS' : '+' + fmt(amount);
+    $('tableWrap').appendChild(label);
+    setTimeout(() => label.remove(), 900);
+  }
 }
 function triggerWin() {
   const layer = $('winnerBurst'); layer.innerHTML = '';
@@ -662,9 +723,10 @@ function renderRoom(previous, snapshot) {
   turnCue.classList.toggle('is-live', !!actingPlayer && actingPlayer.id === me.playerId);
   turnCue.classList.toggle('is-all-in', !!actingPlayer && actingPlayer.allIn);
   $('boardCards').innerHTML = Array.from({ length: 5 }, (_, i) => snapshot.board[i] ? cardHTML(snapshot.board[i], false, previous && i >= previous.board.length ? 'new-card' : '') : '<div class="playing-card board-slot" aria-hidden="true"></div>').join('');
-  const chipCount = snapshot.pot > 0 ? Math.min(7, Math.max(1, Math.ceil(snapshot.pot / Math.max(1, snapshot.config.bigBlind * 2)))) : 0;
-  const chipColors = ['chip-ivory', 'chip-red', 'chip-black', 'chip-red', 'chip-ivory', 'chip-black', 'chip-red'];
-  $('potChips').innerHTML = chipCount ? `<div class="chip-stack" aria-label="Potten inneholder ${fmt(snapshot.pot)} chips">${Array.from({ length: chipCount }, (_, i) => `<span class="poker-chip ${chipColors[i]}" style="--chip-index:${i}"><i data-value="${[1,5,100,5,1,100,5][i]}"></i></span>`).join('')}</div>` : '<span class="pot-empty">NO CHIPS IN POT</span>';
+  const bigBlind = Math.max(1, snapshot.config.bigBlind);
+  const chipCount = snapshot.pot > 0 ? Math.min(36, Math.max(1, Math.ceil(snapshot.pot / bigBlind))) : 0;
+  const chipColors = ['chip-red','chip-black','chip-ivory','chip-blue','chip-red','chip-black'];
+  $('potChips').innerHTML = chipCount ? `<div class="pot-chip-field" aria-label="Potten inneholder ${fmt(snapshot.pot)} chips">${Array.from({ length: chipCount }, (_, i) => `<span class="poker-chip ${chipColors[i % chipColors.length]}" style="--chip-index:${i};--pile-x:${Math.floor(i / 9) * 22}px;--pile-y:${(i % 9) * 2}px"><i data-value="${i % 9 === 0 ? 'F' : ''}"></i></span>`).join('')}</div>` : '<span class="pot-empty">NO CHIPS IN POT</span>';
   $('playerCountLabel').textContent = `(${snapshot.players.length}/6)`;
   $('playerList').innerHTML = snapshot.players.map((p) => `<div class="player-row"><div class="avatar-mini">${avatarHTML(p.avatar)}</div><span class="p-name">${escapeHTML(p.name)}${p.id === me.playerId ? ' (you)' : ''}</span><strong>${fmt(p.stack)}</strong><i class="status-dot ${p.connected ? 'online' : ''}"></i></div>`).join('');
   $('historyList').innerHTML = snapshot.history.length ? snapshot.history.slice(0, 14).map((line) => `<div class="history-line"><span><b>${escapeHTML(line.playerName)}</b> ${escapeHTML(line.action)}</span><em>${line.amount === null ? '' : fmt(line.amount)}</em></div>`).join('') : '<div class="history-line">Ingen handlinger ennå.</div>';
@@ -683,7 +745,8 @@ function renderRoom(previous, snapshot) {
   if (previous && snapshot.players) {
     for (const p of snapshot.players) {
       const old = previous.players.find((entry) => entry.id === p.id);
-      if (old && p.streetBet > old.streetBet) addChipFlight(p.id, p.streetBet - old.streetBet);
+      if (old && p.streetBet > old.streetBet) addChipFlight(p.id, p.streetBet - old.streetBet, 'push');
+      if (old && old.streetBet > 0 && (snapshot.round !== previous.round || snapshot.handOver) && p.streetBet < old.streetBet) addChipFlight(p.id, old.streetBet, 'collect');
     }
   }
   const newestAction = snapshot.history?.find((line) => line.playerName !== 'SYSTEM');
@@ -703,6 +766,7 @@ function renderActions() {
   $('callInfo').textContent = canAct ? (toCall > 0 ? `To call: ${fmt(toCall)}` : 'No bet to call') : 'Action follows turn order';
   const myCards = privateState.hand || [];
   $('decisionHand').innerHTML = myCards.length === 2 ? myCards.map((card, i) => cardHTML(card, false, `decision-card card-delay-${i}`)).join('') : '<span class="hand-placeholder">Cards dealt at hand start</span>';
+  renderSeats();
   $('actionPanel').classList.toggle('is-your-turn', canAct);
   $('decisionCall').textContent = canAct ? (toCall > 0 ? `YOUR MOVE · CALL ${fmt(toCall)} OR RAISE` : 'YOUR MOVE · CHECK OR BET') : (room.handOver ? 'HAND COMPLETE' : 'WAITING FOR YOUR TURN');
   $('turnTitle').innerHTML = canAct ? '<span>YOUR TURN</span> · Choose your action' : (room.handOver ? 'Hand complete' : room.turnPlayerId ? `Waiting for ${escapeHTML(room.players.find((p) => p.id === room.turnPlayerId)?.name || 'player')}` : 'Waiting for table');
