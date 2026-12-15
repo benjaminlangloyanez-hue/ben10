@@ -893,6 +893,7 @@ let lastRoom = null;
 let activeSession = null;
 let toastTimer = null;
 let actionClockInterval = null;
+let nextHandCountdownInterval = null;
 
 const fmt = (value) => Math.max(0, Math.floor(Number(value) || 0)).toLocaleString('nb-NO');
 const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1287,6 +1288,17 @@ function renderActionClock(snapshot) {
   actionClockInterval = setInterval(update, 200);
 }
 
+function renderNextHandCountdown(deadline) {
+  if (nextHandCountdownInterval) { clearInterval(nextHandCountdownInterval); nextHandCountdownInterval = null; }
+  const el = $('nextHandCountdown');
+  if (!el) return;
+  const update = () => {
+    const seconds = deadline ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : null;
+    el.textContent = seconds === null ? 'WAITING FOR TWO READY PLAYERS' : seconds > 0 ? `NEXT HAND IN ${seconds} SEC` : 'DEALING NEXT HAND…';
+  };
+  update();
+  if (deadline) nextHandCountdownInterval = setInterval(update, 150);
+}
 function renderRoom(previous, snapshot) {
   me.isHost = snapshot.hostId === me.playerId;
   const inLobby = snapshot.status === 'lobby';
@@ -1337,11 +1349,27 @@ function renderRoom(previous, snapshot) {
   $('resultBanner').classList.toggle('hidden', !snapshot.handOver || !snapshot.lastWinners?.length);
   if (snapshot.handOver && snapshot.lastWinners?.length) {
     const combined = new Map();
-    snapshot.lastWinners.forEach((winner) => combined.set(winner.playerName, (combined.get(winner.playerName) || 0) + winner.amount));
-    const nextHandButton = me.isHost ? '<button class="btn btn-primary next-hand-inline" onclick="startHand()">Start next hand ↻</button>' : '<div class="next-hand-wait">Waiting for the host to start the next hand</div>';
-    $('resultBanner').innerHTML = `<strong>♛ HAND COMPLETE</strong><div class="result-winners">${[...combined.entries()].map(([name, amount]) => `<b>${escapeHTML(name)}</b> wins ${fmt(amount)} chips`).join(' · ')}</div>${nextHandButton}`;
+    snapshot.lastWinners.forEach((winner) => {
+      const current = combined.get(winner.playerId) || { name: winner.playerName, amount: 0, hands: new Set() };
+      current.amount += winner.amount;
+      if (winner.handName) current.hands.add(winner.handName);
+      combined.set(winner.playerId, current);
+    });
+    const winnersMarkup = [...combined.values()].map((winner) =>
+      `<div class="result-winner"><b>${escapeHTML(winner.name)}</b><span>${[...winner.hands].map(escapeHTML).join(' / ')}</span><strong>+${fmt(winner.amount)}</strong></div>`
+    ).join('');
+    const nextHandButton = me.isHost
+      ? '<button class="btn btn-primary next-hand-inline" onclick="startHand()">DEAL NOW ↻</button>'
+      : '<span class="next-hand-wait">NEXT HAND AUTOMATIC</span>';
+    $('resultBanner').innerHTML = `<div class="result-title"><span class="winner-crown">♛</span><strong>HAND WON</strong></div><div class="result-winners">${winnersMarkup}</div><div class="next-hand-bar"><span id="nextHandCountdown">NEXT HAND IN 5 SEC</span>${nextHandButton}</div>`;
   }
-  if (snapshot.handOver && previous && !previous.handOver && snapshot.round === 'showdown') triggerWin();
+  renderNextHandCountdown(snapshot.nextHandAt);
+  if (snapshot.handOver && previous && !previous.handOver) {
+    triggerWin();
+    (snapshot.lastWinners || []).forEach((winner, index) => {
+      setTimeout(() => addChipFlight(winner.playerId, winner.amount, 'award'), 820 + index * 160);
+    });
+  }
   if (previous && snapshot.players) {
     for (const p of snapshot.players) {
       const old = previous.players.find((entry) => entry.id === p.id);
