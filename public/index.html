@@ -128,6 +128,70 @@ body.playing-mode{height:100vh;height:100dvh}
 .result-winners{margin-top:5px}.next-hand-inline{margin-top:9px;padding:8px 13px;font-size:10px}.next-hand-wait{margin-top:8px;color:#b5c6b2;font-size:9px;font-weight:800;letter-spacing:.08em}
 @media(max-width:700px){.next-hand-inline{padding:7px 10px;font-size:9px}}
 
+
+/* FELT 1.3 — casino materials, physical chip geometry and clean card hierarchy */
+:root{--bg:#090707;--panel:#15100f;--panel2:#201614;--line:#49302b;--text:#f5eee8;--muted:#b7a49b;--green:#f0c7a6;--green2:#b96a52;--felt:#641f27;--felt2:#3c1119;--red:#ef4d55;--gold:#d8ad70}
+body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),radial-gradient(ellipse at 95% 40%,#281313 0,transparent 30%),#090707}
+.brand-mark{background:linear-gradient(145deg,#f0d5b8,#b85a4c);color:#1a0d0c;box-shadow:0 0 22px #b85a4c35}
+.online-pill,.tiny-pill{border-color:#b96a5266;background:#b84c3a1a;color:#f0b5a5}
+.hero h1 span{color:#efb4a0;text-shadow:0 0 28px #c74f4538}
+.btn-primary{background:linear-gradient(130deg,#f2c4aa,#bf554d);color:#1c0d0d;box-shadow:0 9px 24px #a93e3828}
+.btn-secondary{background:#291a19;border-color:#5a3731;color:#f1e2d9}
+.btn-danger{background:#4b171c;border-color:#a33b44;color:#ffd0ce}
+.field input,.raise-input-row input{border-color:#68443c;background:#100b0b}
+.field input:focus,.raise-input-row input:focus{border-color:#d47c68;box-shadow:0 0 0 3px #d47c6818}
+.card,.side-card,.lobby-panel{background:linear-gradient(150deg,#211716,#100d0c);border-color:#50342e}
+.table-card{background:linear-gradient(145deg,#1a1110,#0d0909);border-color:#55352d}
+.table-wrap{background:radial-gradient(ellipse at 50% 45%,#271719 0,#160d0f 60%,#0d0809 100%)}
+.poker-table{background:radial-gradient(ellipse at 50% 38%,#8a3038 0,#69212b 48%,#46151e 100%);border:11px solid #24100f;box-shadow:0 0 0 2px #a86a4b,0 0 0 7px #100a09,0 0 42px #7a252b33,inset 0 0 42px #23090e,inset 0 0 0 2px #f2c8a21c}
+.poker-table:before{border:1px solid #f0c7a62b}.poker-table:after{color:#f7e1d01b}
+.table-turn-cue{border-color:#d28b6b66;background:#160d0de8;color:#f2c5ad}
+.table-turn-cue.is-live{background:linear-gradient(120deg,#f1d2b5,#c76b5b);border-color:#ffe6d2;color:#230e0d;box-shadow:0 0 25px #d56b5960}
+.seat{background:linear-gradient(145deg,#251817f2,#100a0aef);border-color:#805b50}
+.seat.me{border-color:#df9a7e;box-shadow:0 0 0 1px #d88c7130,0 0 24px #c55a4b20,0 9px 24px #0009}
+.seat.active{border-color:#ffd0ad;box-shadow:0 0 0 2px #e8a07a65,0 0 30px #d66c5680,0 9px 24px #000b}
+.seat.active:before{border-color:#f2c5a899}
+.seat-avatar,.avatar-mini,.lobby-player .avatar-large{background:#392321;border-color:#765047;overflow:hidden}
+.flag{background:#492c29;color:#f6d6c8}.flag.dealer{background:#f0e2ce;color:#39221c}.flag.blind{background:#7d302f;color:#ffe0cf}
+.role-marker{box-shadow:0 3px 0 #000b,0 0 0 1px #ffffff55,inset 0 0 0 2px #24100e}
+.dealer-marker{background:radial-gradient(circle at 35% 25%,#fff8e8,#d8c1a3 70%,#947c66);border-color:#fff0dc}
+.small-blind-marker{background:radial-gradient(circle at 35% 25%,#ffc3bb,#d65354 68%,#792329);border-color:#ffe0d8;color:#351011}
+.big-blind-marker{background:radial-gradient(circle at 35% 25%,#f1e5d8,#292020 68%,#080606);border-color:#e4c9b7;color:#fff2e8}
+.stack-chip-icon,.bet-chip-icon,.chip-flight-icon{border:2px solid #f6d7c4;background:repeating-conic-gradient(from 8deg,#f4d6c1 0 12deg,#9f3439 12deg 24deg);box-shadow:0 1px 0 #180b0b,inset 0 0 0 2px #772a30}
+.stack-chip-icon:after,.bet-chip-icon:after,.chip-flight-icon:after{border-color:#fff0df}
+.seat-bet{background:linear-gradient(150deg,#241514,#100a0a);border-color:#d88b70;color:#ffe8dc;box-shadow:0 4px 12px #000a,0 0 13px #c56a5420}
+.seat-bet:before{background:repeating-conic-gradient(#f6e7d5 0 12deg,#a82f39 12deg 24deg);border:1px solid #f6e7d5}
+.pot-kicker{color:#f0d0c2b0}.pot-amount{color:#fff4eb;text-shadow:0 0 24px #e49b7650}.pot-empty{color:#f2cbb4aa}
+.chip-stack{height:38px;filter:drop-shadow(0 7px 6px #000b)}
+.poker-chip{--chip-main:#e8e0cf;--chip-spot:#9e3038;position:relative;width:30px;height:30px;margin-left:-8px;border:3px solid #201514;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--chip-spot) 0 10deg,var(--chip-main) 10deg 20deg);box-shadow:0 2px 0 #100808,0 5px 7px #0009,inset 0 0 0 1px #fff8;transform:translateY(calc(var(--chip-index,0) * -1.8px));z-index:calc(10 + var(--chip-index,0))}
+.poker-chip:before{content:"";position:absolute;inset:1px;border:1px solid #fff9;border-radius:50%;pointer-events:none}
+.poker-chip i{position:absolute;inset:5px;border:1px solid #fff9;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff8ed,#d5c3ad 78%);box-shadow:inset 0 1px 3px #6e5140;display:grid;place-items:center}
+.poker-chip i:after{content:attr(data-value);font:900 8px/1 system-ui,sans-serif;color:#241311;letter-spacing:-.05em}
+.poker-chip.chip-ivory{--chip-main:#e9e0ce;--chip-spot:#9c3037}.poker-chip.chip-red{--chip-main:#ba303b;--chip-spot:#f5dfc9}
+.poker-chip.chip-black{--chip-main:#171314;--chip-spot:#d3b6a2}.poker-chip.chip-blue{--chip-main:#315b7d;--chip-spot:#e5d9c8}.poker-chip.chip-lime{--chip-main:#6b8a42;--chip-spot:#e7dfc9}
+.action-panel{background:linear-gradient(130deg,#241817,#120e0d);border-color:#604037}
+.action-panel.is-your-turn{border-color:#e5a17e;box-shadow:0 0 0 2px #d88a6c22,0 10px 36px #0008,0 0 30px #c55b4c20;background:linear-gradient(120deg,#38201d,#17100f)}
+.action-panel.is-your-turn .decision-strip{border-color:#d48b70aa;background:radial-gradient(ellipse at 15% 50%,#d17a592b,transparent 52%),#140d0c}
+.action-panel.is-your-turn .turn-title span,.decision-call{color:#f0b39b}
+.action-controls .btn-primary:not(:disabled){box-shadow:0 0 0 1px #f2c6b3aa,0 8px 22px #a83e3940,0 0 20px #b85b4c25}
+.action-announcement{border-color:#d9a087;background:linear-gradient(145deg,#2d1a18,#110b0b);box-shadow:0 16px 48px #000d,0 0 30px #c66c5830}
+.action-announcement small{color:#f3c7b4}.action-announcement small b{color:#ffb99f}
+.action-announcement.all-in{border-color:#e9c17e;background:linear-gradient(145deg,#49301d,#17100d)}
+.result-banner{border-color:#b66a5c77;background:linear-gradient(120deg,#d07b5b1c,#211312);color:#ffebe1}
+.result-banner strong,.stat-row strong.green{color:#f0b49c}.toast{background:#f0c4a8;color:#21100e}
+.avatar-upload{display:inline-flex;align-items:center;gap:8px;margin:-6px 0 16px;padding:8px 11px;border:1px dashed #9c6254;border-radius:10px;color:#f0c4ae;font-size:11px;font-weight:850;cursor:pointer;background:#241514}
+.avatar-upload span{font-size:17px;line-height:1}
+.avatar-option img,.seat-avatar img,.avatar-mini img,.avatar-large img,.announcement-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.avatar-option.custom-avatar{overflow:hidden;padding:0}
+.playing-card{background:linear-gradient(145deg,#fffaf1,#e8ded0);color:#201a18;box-shadow:0 4px 10px #0009,0 1px 0 #fff8;z-index:1}
+.playing-card.red{color:#b31f2b}
+.playing-card.back{background:repeating-linear-gradient(45deg,#301116 0 5px,#7b2830 5px 7px);border:2px solid #ead4bd;color:#f2d6c0}
+.playing-card.back:after{border-color:#dcb59d;color:#f0d2b9}
+.decision-hand{gap:9px;overflow:visible}.decision-hand .playing-card{flex:0 0 auto;box-shadow:0 7px 16px #000b,0 0 0 1px #cba994}
+.board{position:relative;z-index:2;gap:6px}.board .playing-card{z-index:2}
+.board .board-slot{background:linear-gradient(145deg,#3c1b20,#241013);border:1px dashed #e1b39a66;box-shadow:inset 0 0 12px #0008,0 4px 10px #0007}
+@media(max-width:700px){.poker-chip{width:23px;height:23px;margin-left:-7px}.poker-chip i{inset:4px}.poker-chip i:after{font-size:6px}.chip-stack{height:29px}.avatar-upload{font-size:10px}.playing-card{z-index:1}}
+
 </style>
 </head>
 <body>
@@ -149,7 +213,7 @@ body.playing-mode{height:100vh;height:100dvh}
         <h2>Start et nytt bord</h2>
         <p class="sub">Du blir vert og kan starte hånden når vennene er på plass.</p>
         <div class="field"><label for="createName">DITT SPILLERNAVN</label><input id="createName" maxlength="18" placeholder="Navnet ditt" autocomplete="nickname"></div>
-        <div class="avatar-label">VELG AVATAR</div><div class="avatar-grid" id="createAvatars"></div>
+        <div class="avatar-label">VELG AVATAR ELLER LAST OPP BILDE</div><div class="avatar-grid" id="createAvatars"></div><label class="avatar-upload"><input id="createAvatarUpload" type="file" accept="image/*" hidden onchange="uploadProfileImage(this,'create')"><span>＋</span> Last opp profilbilde</label>
         <div class="field-grid">
           <div class="field"><label for="smallBlind">SMALL BLIND</label><input id="smallBlind" type="number" min="1" value="5"></div>
           <div class="field"><label for="bigBlind">BIG BLIND</label><input id="bigBlind" type="number" min="2" value="10"></div>
@@ -163,7 +227,7 @@ body.playing-mode{height:100vh;height:100dvh}
         <h2>Bli med på et bord</h2>
         <p class="sub">Har du fått en invitasjonskode fra en venn? Skriv den inn her.</p>
         <div class="field"><label for="joinName">DITT SPILLERNAVN</label><input id="joinName" maxlength="18" placeholder="Navnet ditt" autocomplete="nickname"></div>
-        <div class="avatar-label">VELG AVATAR</div><div class="avatar-grid" id="joinAvatars"></div>
+        <div class="avatar-label">VELG AVATAR ELLER LAST OPP BILDE</div><div class="avatar-grid" id="joinAvatars"></div><label class="avatar-upload"><input id="joinAvatarUpload" type="file" accept="image/*" hidden onchange="uploadProfileImage(this,'join')"><span>＋</span> Last opp profilbilde</label>
         <div class="field"><label for="joinCode">INVITASJONSKODE</label><input id="joinCode" maxlength="10" placeholder="FELT-ABCDE" autocapitalize="characters"></div>
         <button class="btn btn-secondary btn-block" onclick="joinRoom()">Join a table <span>→</span></button>
         <div class="note">Åpner invitasjonslenken? Romkoden fylles inn automatisk.</div>
@@ -255,8 +319,38 @@ const fmt = (value) => Math.max(0, Math.floor(Number(value) || 0)).toLocaleStrin
 const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rankText = (rank) => ({11:'J',12:'Q',13:'K',14:'A'}[rank] || String(rank));
 
+function avatarHTML(value) {
+  const avatar = String(value || '');
+  if (/^data:image\\/webp;base64,[A-Za-z0-9+/]+=*$/.test(avatar) && avatar.length <= 120000) return '<img src="' + avatar + '" alt="" draggable="false">';
+  return escapeHTML(avatar);
+}
 function renderAvatarOptions(target, selected, setter) {
-  $(target).innerHTML = AVATARS.map((avatar) => `<button type="button" class="avatar-option ${avatar === selected ? 'selected' : ''}" aria-label="Velg avatar ${avatar}" aria-pressed="${avatar === selected}" onclick="${setter}('${avatar}')">${avatar}</button>`).join('');
+  const custom = selected.startsWith('data:image/webp;base64,') ? '<button type="button" class="avatar-option custom-avatar selected" aria-label="Eget profilbilde" aria-pressed="true">' + avatarHTML(selected) + '</button>' : '';
+  $(target).innerHTML = custom + AVATARS.map((avatar) => `<button type="button" class="avatar-option ${avatar === selected ? 'selected' : ''}" aria-label="Velg avatar ${avatar}" aria-pressed="${avatar === selected}" onclick="${setter}('${avatar}')">${avatar}</button>`).join('');
+}
+async function uploadProfileImage(input, target) {
+  const file = input.files && input.files[0]; if (!file) return; input.value = '';
+  if (!file.type.startsWith('image/') || file.size > 8 * 1024 * 1024) { toast('Velg et bilde under 8 MB.'); return; }
+  try {
+    const dataUrl = await new Promise((resolve, reject) => {
+      const reader = new FileReader(); reader.onerror = () => reject(new Error('Kunne ikke lese bildet.'));
+      reader.onload = () => {
+        const image = new Image(); image.onerror = () => reject(new Error('Bildet kunne ikke åpnes.'));
+        image.onload = () => {
+          const scale = Math.min(1, 256 / Math.max(image.width, image.height));
+          const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(image.width * scale)); canvas.height = Math.max(1, Math.round(image.height * scale));
+          const context = canvas.getContext('2d'); if (!context) return reject(new Error('Bildebehandling støttes ikke.'));
+          context.drawImage(image, 0, 0, canvas.width, canvas.height); let quality = 0.82; let output = canvas.toDataURL('image/webp', quality);
+          while (output.length > 110000 && quality > 0.42) { quality -= 0.08; output = canvas.toDataURL('image/webp', quality); }
+          if (!output.startsWith('data:image/webp;base64,') || output.length > 120000) return reject(new Error('Bildet kunne ikke komprimeres nok.'));
+          resolve(output);
+        }; image.src = reader.result;
+      }; reader.readAsDataURL(file);
+    });
+    if (target === 'create') { selectedCreateAvatar = dataUrl; renderAvatarOptions('createAvatars', selectedCreateAvatar, 'setCreateAvatar'); }
+    else { selectedJoinAvatar = dataUrl; renderAvatarOptions('joinAvatars', selectedJoinAvatar, 'setJoinAvatar'); }
+    toast('Profilbildet er valgt ✓');
+  } catch (error) { toast(error.message || 'Kunne ikke laste opp bildet.'); }
 }
 function setCreateAvatar(value) { selectedCreateAvatar = value; renderAvatarOptions('createAvatars', selectedCreateAvatar, 'setCreateAvatar'); }
 function setJoinAvatar(value) { selectedJoinAvatar = value; renderAvatarOptions('joinAvatars', selectedJoinAvatar, 'setJoinAvatar'); }
@@ -440,7 +534,7 @@ function renderSeats() {
     const pos = seatCoordinates(index, players.length, ownIndex);
     const isMe = player.id === me.playerId;
     const isTurn = player.id === room.turnPlayerId;
-    const cards = isMe ? (privateState?.hand || []) : (player.revealedHand || []);
+    const cards = isMe ? [] : (player.revealedHand || []); // Own cards live in the decision strip, not over the community board.
     const cardMarkup = cards.length ? cards.map((card) => cardHTML(card, false)).join('') : player.inHand && !player.folded ? cardHTML(null, true) + cardHTML(null, true) : '';
     const markers = [
       player.dealer ? '<span class="role-marker dealer-marker" title="Dealer button" aria-label="Dealer button"><b>D</b></span>' : '',
@@ -451,7 +545,7 @@ function renderSeats() {
     const actionClass = player.folded ? 'is-folded' : player.allIn ? 'is-all-in' : isTurn ? 'is-turn' : '';
     return `<div class="seat ${isMe ? 'me' : ''} ${isTurn ? 'active' : ''} ${player.folded ? 'folded' : ''} ${player.allIn ? 'all-in-seat' : ''} ${!player.connected ? 'offline' : ''}" style="left:${pos.x}%;top:${pos.y}%">
       <div class="seat-role-markers">${markers}</div>
-      <div class="seat-main"><div class="seat-avatar">${escapeHTML(player.avatar)}</div><div><div class="seat-name">${escapeHTML(player.name)}${isMe ? ' · YOU' : ''}</div><div class="seat-stack"><span class="stack-chip-icon" aria-hidden="true"></span>${fmt(player.stack)}</div></div></div>
+      <div class="seat-main"><div class="seat-avatar">${avatarHTML(player.avatar)}</div><div><div class="seat-name">${escapeHTML(player.name)}${isMe ? ' · YOU' : ''}</div><div class="seat-stack"><span class="stack-chip-icon" aria-hidden="true"></span>${fmt(player.stack)}</div></div></div>
       ${!player.connected ? '<div class="seat-flags"><span class="flag offline">OFFLINE</span></div>' : ''}
       <div class="seat-cards">${cardMarkup}</div><div class="seat-action ${actionClass}">${action}</div>
       ${player.streetBet > 0 ? `<div class="seat-bet"><span class="bet-chip-icon" aria-hidden="true"></span><b>${fmt(player.streetBet)}</b></div>` : ''}
@@ -505,7 +599,7 @@ function announceAction(line) {
   const isBlind = action.includes('blind');
   if (isBlind) verb = action.includes('small') ? 'POSTED SMALL BLIND' : 'POSTED BIG BLIND';
   const amount = line.amount === null || line.amount === undefined ? '' : ` <b>${fmt(line.amount)}</b>`;
-  el.innerHTML = `<span class="announcement-avatar">${escapeHTML(room.players.find(p => p.name === line.playerName)?.avatar || '♠')}</span><span><strong>${escapeHTML(line.playerName)}</strong><small>${verb}${amount}${isAllIn ? ' CHIPS' : ''}</small></span>`;
+  el.innerHTML = `<span class="announcement-avatar">${avatarHTML(room.players.find(p => p.name === line.playerName)?.avatar || '♠')}</span><span><strong>${escapeHTML(line.playerName)}</strong><small>${verb}${amount}${isAllIn ? ' CHIPS' : ''}</small></span>`;
   el.className = `action-announcement show ${isAllIn ? 'all-in' : isRaise ? 'raise' : isFold ? 'fold' : ''}`;
   clearTimeout(announcementTimer);
   announcementTimer = setTimeout(() => { el.classList.remove('show'); }, isAllIn ? 3000 : 1900);
@@ -550,7 +644,7 @@ function renderRoom(previous, snapshot) {
     $('lobbyStack').textContent = `${fmt(snapshot.config.startingStack)} chips`;
     $('lobbyPlayers').innerHTML = Array.from({ length: snapshot.config.maxPlayers }, (_, index) => {
       const player = snapshot.players[index];
-      return player ? `<div class="lobby-player"><div class="avatar-large">${escapeHTML(player.avatar)}</div><div><strong>${escapeHTML(player.name)} ${player.id === snapshot.hostId ? '· HOST' : ''}</strong><small>${player.connected ? '● Online' : '○ Offline'}</small></div></div>` : '<div class="lobby-empty">Waiting for a friend…</div>';
+      return player ? `<div class="lobby-player"><div class="avatar-large">${avatarHTML(player.avatar)}</div><div><strong>${escapeHTML(player.name)} ${player.id === snapshot.hostId ? '· HOST' : ''}</strong><small>${player.connected ? '● Online' : '○ Offline'}</small></div></div>` : '<div class="lobby-empty">Waiting for a friend…</div>';
     }).join('');
     const ready = snapshot.players.filter((p) => p.connected).length >= 2;
     $('startHandBtn').disabled = !me.isHost || !ready;
@@ -569,10 +663,10 @@ function renderRoom(previous, snapshot) {
   turnCue.classList.toggle('is-all-in', !!actingPlayer && actingPlayer.allIn);
   $('boardCards').innerHTML = Array.from({ length: 5 }, (_, i) => snapshot.board[i] ? cardHTML(snapshot.board[i], false, previous && i >= previous.board.length ? 'new-card' : '') : '<div class="playing-card board-slot" aria-hidden="true"></div>').join('');
   const chipCount = snapshot.pot > 0 ? Math.min(7, Math.max(1, Math.ceil(snapshot.pot / Math.max(1, snapshot.config.bigBlind * 2)))) : 0;
-  const chipColors = ['chip-lime', 'chip-ivory', 'chip-red', 'chip-blue', 'chip-lime', 'chip-ivory', 'chip-red'];
-  $('potChips').innerHTML = chipCount ? `<div class="chip-stack" aria-label="Potten inneholder ${fmt(snapshot.pot)} chips">${Array.from({ length: chipCount }, (_, i) => `<span class="poker-chip ${chipColors[i]}" style="--chip-index:${i}"><i></i></span>`).join('')}</div>` : '<span class="pot-empty">NO CHIPS IN POT</span>';
+  const chipColors = ['chip-ivory', 'chip-red', 'chip-black', 'chip-red', 'chip-ivory', 'chip-black', 'chip-red'];
+  $('potChips').innerHTML = chipCount ? `<div class="chip-stack" aria-label="Potten inneholder ${fmt(snapshot.pot)} chips">${Array.from({ length: chipCount }, (_, i) => `<span class="poker-chip ${chipColors[i]}" style="--chip-index:${i}"><i data-value="${[1,5,100,5,1,100,5][i]}"></i></span>`).join('')}</div>` : '<span class="pot-empty">NO CHIPS IN POT</span>';
   $('playerCountLabel').textContent = `(${snapshot.players.length}/6)`;
-  $('playerList').innerHTML = snapshot.players.map((p) => `<div class="player-row"><div class="avatar-mini">${escapeHTML(p.avatar)}</div><span class="p-name">${escapeHTML(p.name)}${p.id === me.playerId ? ' (you)' : ''}</span><strong>${fmt(p.stack)}</strong><i class="status-dot ${p.connected ? 'online' : ''}"></i></div>`).join('');
+  $('playerList').innerHTML = snapshot.players.map((p) => `<div class="player-row"><div class="avatar-mini">${avatarHTML(p.avatar)}</div><span class="p-name">${escapeHTML(p.name)}${p.id === me.playerId ? ' (you)' : ''}</span><strong>${fmt(p.stack)}</strong><i class="status-dot ${p.connected ? 'online' : ''}"></i></div>`).join('');
   $('historyList').innerHTML = snapshot.history.length ? snapshot.history.slice(0, 14).map((line) => `<div class="history-line"><span><b>${escapeHTML(line.playerName)}</b> ${escapeHTML(line.action)}</span><em>${line.amount === null ? '' : fmt(line.amount)}</em></div>`).join('') : '<div class="history-line">Ingen handlinger ennå.</div>';
   const own = snapshot.players.find((p) => p.id === me.playerId);
   $('myStack').textContent = own ? `${fmt(own.stack)} chips` : '—';

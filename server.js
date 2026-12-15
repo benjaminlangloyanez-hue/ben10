@@ -28,7 +28,7 @@ const server = http.createServer(app);
 const io = new Server(server, {
   pingInterval: 25000,
   pingTimeout: 20000,
-  maxHttpBufferSize: 1e6,
+  maxHttpBufferSize: 150000,
   serveClient: true
 });
 
@@ -52,7 +52,9 @@ function cleanName(value) {
 }
 
 function cleanAvatar(value) {
-  return AVATARS.includes(value) ? value : AVATARS[0];
+  if (AVATARS.includes(value)) return value;
+  if (typeof value === 'string' && value.length <= 120000 && /^data:image\\/webp;base64,[A-Za-z0-9+/]+=*$/.test(value)) return value;
+  return AVATARS[0];
 }
 
 function makePlayer({ name, avatar, stack, host = false }) {
