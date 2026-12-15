@@ -850,105 +850,29 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
   body.playing-mode #tableLayout.hidden{display:none!important}
 }
 
-/* DESKTOP UNLOCK — never trap wheel/page scrolling in the poker room */
+
+/* DESKTOP SCROLL SAFETY NET — document remains scrollable and wheel is forwarded */
 @media screen and (min-width:701px){
   html:has(body.playing-mode){
     height:auto!important;min-height:100%!important;
     overflow-x:hidden!important;overflow-y:auto!important;
-    overscroll-behavior-y:auto!important;
+    scrollbar-gutter:stable!important;
   }
-  body.playing-mode{
-    display:block!important;width:100%!important;
-    height:auto!important;min-height:100vh!important;max-height:none!important;
-    margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;
-    overscroll-behavior-y:auto!important;touch-action:pan-y!important;
-  }
-  body.playing-mode .shell{
-    display:block!important;width:100%!important;max-width:none!important;
-    height:auto!important;min-height:100vh!important;max-height:none!important;
-    margin:0 auto!important;padding:0 clamp(12px,1.4vw,22px) 32px!important;
-    overflow:visible!important;
-  }
-  body.playing-mode .topbar{
-    position:sticky!important;top:0!important;left:auto!important;right:auto!important;
-    display:flex!important;flex:0 0 48px!important;
-    width:100%!important;height:48px!important;min-height:48px!important;
-    margin:0 0 8px!important;padding:0 8px!important;z-index:100!important;
+  body.playing-mode,body.playing-mode .shell{
+    display:block!important;height:auto!important;min-height:100vh!important;
+    max-height:none!important;overflow:visible!important;
   }
   body.playing-mode #roomView{
-    position:relative!important;inset:auto!important;z-index:auto!important;
-    display:flex!important;flex-direction:column!important;align-items:stretch!important;
-    width:100%!important;max-width:none!important;
-    height:auto!important;min-height:calc(100vh - 56px)!important;max-height:none!important;
-    margin:0!important;padding:8px 0 24px!important;box-sizing:border-box!important;
-    overflow:visible!important;overscroll-behavior:auto!important;
-  }
-  body.playing-mode #roomView.hidden{display:none!important}
-  body.playing-mode .room-head{
-    position:relative!important;display:grid!important;
-    grid-template-columns:minmax(0,1fr) auto!important;
-    flex:0 0 auto!important;width:100%!important;height:auto!important;
-    min-height:42px!important;margin:0 0 8px!important;
-    overflow:visible!important;
-  }
-  body.playing-mode #tableLayout{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) clamp(205px,18vw,270px)!important;
-    grid-template-rows:auto!important;align-items:start!important;
-    flex:0 0 auto!important;width:100%!important;height:auto!important;
-    min-width:0!important;min-height:0!important;max-height:none!important;
-    margin:0!important;overflow:visible!important;
-  }
-  body.playing-mode #tableLayout.hidden{display:none!important}
-  body.playing-mode #tableLayout>.main-col{
-    position:relative!important;display:grid!important;
-    grid-template-rows:auto auto auto!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:8px!important;width:100%!important;height:auto!important;
-    min-width:0!important;min-height:0!important;max-height:none!important;
-    overflow:visible!important;
-  }
-  body.playing-mode .table-card{
-    display:block!important;width:100%!important;height:auto!important;
-    min-width:0!important;min-height:0!important;max-height:none!important;
-    padding:7px!important;overflow:hidden!important;
-  }
-  body.playing-mode .table-wrap{
-    position:relative!important;display:block!important;
-    width:100%!important;height:clamp(430px,52vh,610px)!important;
-    min-height:430px!important;max-height:610px!important;
-    flex:none!important;overflow:hidden!important;touch-action:pan-y!important;
-  }
-  body.playing-mode .side-panel{
-    position:relative!important;top:auto!important;
-    display:flex!important;flex-direction:column!important;
-    width:100%!important;height:auto!important;min-height:0!important;
+    position:relative!important;inset:auto!important;
+    height:auto!important;min-height:calc(100vh - 56px)!important;
     max-height:none!important;overflow:visible!important;
-    gap:8px!important;align-self:start!important;
   }
-  body.playing-mode .side-card{
-    flex:0 0 auto!important;width:100%!important;overflow:visible!important;
+  body.playing-mode #tableLayout,
+  body.playing-mode #tableLayout>.main-col,
+  body.playing-mode #tableLayout>.side-panel{
+    height:auto!important;max-height:none!important;overflow:visible!important;
   }
-  body.playing-mode .history{
-    max-height:220px!important;overflow-y:auto!important;
-    overscroll-behavior:contain!important;
-  }
-  body.playing-mode .result-banner{
-    position:relative!important;inset:auto!important;
-    left:auto!important;top:auto!important;transform:none!important;
-    display:block!important;width:100%!important;max-width:none!important;
-    height:auto!important;max-height:none!important;
-    flex:0 0 auto!important;margin:0!important;overflow:visible!important;
-  }
-  body.playing-mode .action-panel.felt-actions{
-    position:relative!important;inset:auto!important;
-    width:100%!important;height:auto!important;min-height:0!important;
-    max-height:none!important;flex:0 0 auto!important;
-    margin:0!important;overflow:visible!important;
-  }
-  body.playing-mode .footer-note{display:none}
 }
-
 </style>
 </head>
 <body>
@@ -1180,8 +1104,65 @@ function clearSession() {
   localStorage.removeItem('felt:activeSession');
   activeSession = null; me = null; room = null; privateState = null; lastRoom = null;
 }
-function showHome() { document.body.classList.remove('playing-mode'); $('homeView').classList.remove('hidden'); $('roomView').classList.add('hidden'); }
-function showRoom() { document.body.classList.add('playing-mode'); $('homeView').classList.add('hidden'); $('roomView').classList.remove('hidden'); }
+function setDesktopPageScroll(enabled = true) {
+  const desktop = window.matchMedia('(min-width: 701px)').matches;
+  const root = document.documentElement;
+  const body = document.body;
+  const shell = document.querySelector('.shell');
+  const roomView = $('roomView');
+  const tableLayout = $('tableLayout');
+  const mainCol = document.querySelector('#tableLayout > .main-col');
+  const sidePanel = document.querySelector('#tableLayout > .side-panel');
+  const clear = (element, names) => names.forEach((name) => element?.style.removeProperty(name));
+  if (!desktop || !enabled) {
+    clear(root, ['height','overflow-x','overflow-y','scrollbar-gutter']);
+    clear(body, ['display','height','min-height','max-height','overflow-x','overflow-y','touch-action']);
+    clear(shell, ['display','height','min-height','max-height','overflow']);
+    clear(roomView, ['position','inset','height','min-height','max-height','overflow','padding']);
+    clear(tableLayout, ['height','min-height','max-height','overflow']);
+    clear(mainCol, ['height','min-height','max-height','overflow']);
+    clear(sidePanel, ['height','min-height','max-height','overflow']);
+    return;
+  }
+  const set = (element, values) => Object.entries(values).forEach(([name, value]) => element?.style.setProperty(name, value, 'important'));
+  set(root, {height:'auto', 'overflow-x':'hidden', 'overflow-y':'auto', 'scrollbar-gutter':'stable'});
+  set(body, {display:'block', height:'auto', 'min-height':'100vh', 'max-height':'none', 'overflow-x':'hidden', 'overflow-y':'visible', 'touch-action':'auto'});
+  set(shell, {display:'block', height:'auto', 'min-height':'100vh', 'max-height':'none', overflow:'visible'});
+  set(roomView, {position:'relative', inset:'auto', height:'auto', 'min-height':'calc(100vh - 56px)', 'max-height':'none', overflow:'visible', padding:'8px 0 24px'});
+  set(tableLayout, {height:'auto', 'min-height':'0', 'max-height':'none', overflow:'visible'});
+  set(mainCol, {height:'auto', 'min-height':'0', 'max-height':'none', overflow:'visible'});
+  set(sidePanel, {height:'auto', 'min-height':'0', 'max-height':'none', overflow:'visible'});
+}
+function desktopWheelScroll(event) {
+  if (!document.body.classList.contains('playing-mode') || !window.matchMedia('(min-width: 701px)').matches) return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest('input,textarea,select,[contenteditable="true"]')) return;
+  const inner = target?.closest('.history');
+  if (inner && inner.scrollHeight > inner.clientHeight + 1) {
+    const maxInner = inner.scrollHeight - inner.clientHeight;
+    const canScrollInner = event.deltaY < 0 ? inner.scrollTop > 0 : inner.scrollTop < maxInner - 1;
+    if (canScrollInner) return;
+  }
+  event.preventDefault();
+  const root = document.scrollingElement || document.documentElement;
+  const max = Math.max(0, root.scrollHeight - window.innerHeight);
+  root.scrollTop = Math.max(0, Math.min(max, root.scrollTop + event.deltaY));
+}
+document.addEventListener('wheel', desktopWheelScroll, {capture:true, passive:false});
+window.addEventListener('resize', () => setDesktopPageScroll(document.body.classList.contains('playing-mode')));
+function showHome() {
+  document.body.classList.remove('playing-mode');
+  setDesktopPageScroll(false);
+  $('homeView').classList.remove('hidden');
+  $('roomView').classList.add('hidden');
+}
+function showRoom() {
+  document.body.classList.add('playing-mode');
+  $('homeView').classList.add('hidden');
+  $('roomView').classList.remove('hidden');
+  setDesktopPageScroll(true);
+  requestAnimationFrame(() => setDesktopPageScroll(true));
+}
 function saveName(name) { localStorage.setItem('felt:displayName', name); }
 function defaultName() { return localStorage.getItem('felt:displayName') || ''; }
 $('createName').value = defaultName();
