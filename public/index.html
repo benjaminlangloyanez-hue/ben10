@@ -249,6 +249,22 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
 @keyframes clockPulse{to{filter:brightness(1.45);transform:scale(1.08)}}
 @media(max-width:700px){.action-clock{top:calc(50% - 92px);padding:5px 8px;gap:5px}.action-clock strong{font-size:18px}}
 
+
+/* Stake-inspired compact action rail: hole cards stay visible beside decisions */
+.stake-action-head{margin-bottom:10px;padding:9px 12px;background:linear-gradient(100deg,#101b13,#0b120d);border-color:#334b37}
+.stake-action-head .decision-hand-wrap{min-width:118px}
+.stake-action-head .decision-hand{min-height:53px;gap:5px}
+.stake-action-head .decision-hand .playing-card{width:35px;height:49px}
+.stake-action-head .decision-hand .playing-card .rank{font-size:14px}
+.stake-action-head .decision-hand .playing-card .suit{font-size:16px}
+.stake-action-controls{grid-template-columns:1fr 1.2fr 1.2fr minmax(190px,1.6fr) 1fr 1fr}
+.stake-action-controls #foldBtn{grid-column:auto}
+.stake-action-controls .raise-control{min-width:0}
+.stake-action-controls .btn{min-height:48px}
+#callAnyBtn{border-color:#6a8c46;color:#dfffbd;background:#24351e}
+#callAnyBtn:not(:disabled){box-shadow:inset 0 0 0 1px #b8e86a2b}
+@media(max-width:1050px){.stake-action-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.stake-action-controls .raise-control{grid-column:1/-1;grid-row:1}.stake-action-controls #foldBtn{grid-column:auto}}
+@media(max-width:700px){.stake-action-head{align-items:center;gap:10px}.stake-action-head .decision-hand-wrap{min-width:94px}.stake-action-head .decision-hand .playing-card{width:29px;height:41px}.stake-action-controls{grid-template-columns:1fr 1fr}.stake-action-controls .raise-control{grid-column:1/-1;grid-row:1}.stake-action-controls #foldBtn{grid-column:auto}.stake-action-controls .btn{min-height:44px;font-size:11px;padding:10px 6px}}
 </style>
 </head>
 <body>
@@ -325,9 +341,9 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
         </div>
         <div class="result-banner hidden" id="resultBanner"></div>
         <div class="action-panel" id="actionPanel">
-          <div class="decision-strip">
+          <div class="decision-strip stake-action-head">
             <div class="decision-hand-wrap">
-              <div class="decision-hand-label">YOUR HAND</div>
+              <div class="decision-hand-label">YOUR CARDS</div>
               <div class="decision-hand" id="decisionHand"><span class="hand-placeholder">Cards dealt at hand start</span></div>
             </div>
             <div class="decision-meta">
@@ -335,9 +351,10 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
               <div class="decision-call" id="decisionCall">Waiting for the hand…</div>
             </div>
           </div>
-          <div class="action-controls">
+          <div class="action-controls stake-action-controls">
             <button class="btn btn-danger" id="foldBtn" onclick="sendAction('fold')" disabled>Fold</button>
-            <button class="btn btn-secondary" id="checkCallBtn" onclick="sendAction('check-call')" disabled>Check</button>
+            <button class="btn btn-secondary" id="checkFoldBtn" onclick="sendCheckFold()" disabled>Check / Fold</button>
+            <button class="btn btn-secondary" id="callAnyBtn" onclick="sendAction('check-call')" disabled>Call Any</button>
             <div class="raise-control"><div class="raise-row"><label for="raiseInput" id="raiseLabel">BET / RAISE TO</label><strong id="raiseValue">20</strong></div><div class="raise-input-row"><input type="number" id="raiseInput" min="10" max="1000" value="20" inputmode="numeric" aria-label="Raise-beløp" oninput="updateRaiseFromInput()" onblur="commitRaiseInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();commitRaiseInput();}"><span>CHIPS</span></div><input type="range" id="raiseSlider" min="10" max="1000" value="20" oninput="updateRaiseFromSlider()"><div class="raise-limits"><span id="raiseMin">Min 10</span><span id="raiseMax">Max 1 000</span></div></div>
             <button class="btn btn-primary" id="raiseBtn" onclick="sendRaise()" disabled>Raise</button>
             <button class="btn btn-secondary" id="allInBtn" onclick="sendAction('all-in')" disabled>All-in</button>
@@ -553,6 +570,11 @@ function sendAction(type) {
     if (!result?.ok) toast(result?.error || 'Handlingen ble ikke godkjent.');
     else playSound(type === 'fold' ? 'fold' : type === 'all-in' ? 'raise' : 'chip');
   });
+}
+function sendCheckFold() {
+  if (!privateState?.canAct) return;
+  const toCall = Number(privateState.toCall || 0);
+  sendAction(toCall > 0 ? 'fold' : 'check-call');
 }
 function sendRaise() {
   commitRaiseInput();
@@ -808,8 +830,10 @@ function renderActions() {
   $('decisionCall').textContent = canAct ? (toCall > 0 ? `YOUR MOVE · CALL ${fmt(toCall)} OR RAISE` : 'YOUR MOVE · CHECK OR BET') : (room.handOver ? 'HAND COMPLETE' : 'WAITING FOR YOUR TURN');
   $('turnTitle').innerHTML = canAct ? '<span>YOUR TURN</span> · Choose your action' : (room.handOver ? 'Hand complete' : room.turnPlayerId ? `Waiting for ${escapeHTML(room.players.find((p) => p.id === room.turnPlayerId)?.name || 'player')}` : 'Waiting for table');
   $('foldBtn').disabled = !canAct;
-  $('checkCallBtn').disabled = !canAct;
-  $('checkCallBtn').textContent = toCall > 0 ? `Call ${fmt(toCall)}` : 'Check';
+  $('checkFoldBtn').disabled = !canAct;
+  $('checkFoldBtn').textContent = toCall > 0 ? 'Check / Fold' : 'Check';
+  $('callAnyBtn').disabled = !canAct || toCall <= 0;
+  $('callAnyBtn').textContent = toCall > 0 ? `Call Any · ${fmt(toCall)}` : 'Call Any';
   const canRaise = !!privateState.canRaise;
   const maxTo = Math.max(1, Number(privateState.maxTo || 1));
   const minTo = Math.min(maxTo, Math.max(1, Number(privateState.minTo || 1)));
