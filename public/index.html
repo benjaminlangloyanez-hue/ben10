@@ -321,7 +321,7 @@ const rankText = (rank) => ({11:'J',12:'Q',13:'K',14:'A'}[rank] || String(rank))
 
 function avatarHTML(value) {
   const avatar = String(value || '');
-  if (/^data:image\\/webp;base64,[A-Za-z0-9+/]+=*$/.test(avatar) && avatar.length <= 120000) return '<img src="' + avatar + '" alt="" draggable="false">';
+  if (/^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(avatar) && avatar.length <= 120000) return '<img src="' + avatar + '" alt="" draggable="false">';
   return escapeHTML(avatar);
 }
 function renderAvatarOptions(target, selected, setter) {

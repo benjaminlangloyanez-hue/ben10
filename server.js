@@ -53,7 +53,7 @@ function cleanName(value) {
 
 function cleanAvatar(value) {
   if (AVATARS.includes(value)) return value;
-  if (typeof value === 'string' && value.length <= 120000 && /^data:image\\/webp;base64,[A-Za-z0-9+/]+=*$/.test(value)) return value;
+  if (typeof value === 'string' && value.length <= 120000 && /^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(value)) return value;
   return AVATARS[0];
 }
 
