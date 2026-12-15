@@ -235,6 +235,20 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
 }
 @media(prefers-reduced-motion:reduce){.table-chip-flight,.chip-flight-label,.action-announcement.show,.seat.active{animation:none!important}}
 
+
+/* Stake-inspired decision clock */
+.action-clock{position:absolute;z-index:12;left:50%;top:calc(50% - 128px);transform:translateX(-50%) scale(.92);display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #8c725d;border-radius:8px;background:linear-gradient(180deg,#241b18f2,#100d0cf5);box-shadow:0 5px 18px #0009,inset 0 1px #ffffff18;color:#f2e6d9;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.action-clock.visible{opacity:1;transform:translateX(-50%) scale(1)}
+.action-clock .clock-label{font-size:8px;letter-spacing:1.5px;font-weight:900;color:#b8a18c}
+.action-clock strong{font-size:22px;line-height:1;font-variant-numeric:tabular-nums;color:#fff1df;min-width:26px;text-align:center}
+.action-clock .clock-unit{font-size:8px;font-weight:900;letter-spacing:1px;color:#b8a18c}
+.action-clock.urgent{border-color:#d28d3f;box-shadow:0 0 18px #d28d3f55}
+.action-clock.urgent strong{color:#ffc16b}
+.action-clock.critical{border-color:#d34c4c;box-shadow:0 0 22px #d34c4c88;animation:clockPulse .5s ease-in-out infinite alternate}
+.action-clock.critical strong{color:#ff7777}
+@keyframes clockPulse{to{filter:brightness(1.45);transform:scale(1.08)}}
+@media(max-width:700px){.action-clock{top:calc(50% - 92px);padding:5px 8px;gap:5px}.action-clock strong{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -300,6 +314,7 @@ body{background:radial-gradient(ellipse at 50% -15%,#51252a 0,transparent 40%),r
             <div class="poker-table" id="pokerTable"></div>
             <div class="seats-layer" id="seatsLayer"></div>
             <div class="table-turn-cue" id="tableTurnCue" aria-live="polite">WAITING FOR ACTION</div>
+            <div class="action-clock" id="actionClock" aria-live="off"><span class="clock-label">TIME TO ACT</span><strong id="actionClockValue">30</strong><span class="clock-unit">SEC</span></div>
             <div class="table-center">
               <div class="pot-kicker">TOTAL POT</div><div class="pot-amount" id="potAmount">0</div><div class="pot-chips" id="potChips"></div>
               <div class="board" id="boardCards"></div>
@@ -357,6 +372,7 @@ let audioContext = null;
 let lastRoom = null;
 let activeSession = null;
 let toastTimer = null;
+let actionClockInterval = null;
 
 const fmt = (value) => Math.max(0, Math.floor(Number(value) || 0)).toLocaleString('nb-NO');
 const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -694,6 +710,26 @@ function triggerAllInBurst() {
   setTimeout(() => $('tableWrap').classList.remove('all-in-shake'), 650);
 }
 
+function renderActionClock(snapshot) {
+  const clock = $('actionClock');
+  if (!snapshot.turnDeadlineAt || snapshot.handOver || !snapshot.turnPlayerId) {
+    clock.classList.remove('visible','urgent','critical');
+    $('actionClockValue').textContent = '30';
+    if (actionClockInterval) { clearInterval(actionClockInterval); actionClockInterval = null; }
+    return;
+  }
+  clock.classList.add('visible');
+  const update = () => {
+    const seconds = Math.max(0, Math.ceil((snapshot.turnDeadlineAt - Date.now()) / 1000));
+    $('actionClockValue').textContent = String(seconds).padStart(2,'0');
+    clock.classList.toggle('urgent', seconds <= 10 && seconds > 5);
+    clock.classList.toggle('critical', seconds <= 5);
+  };
+  update();
+  if (actionClockInterval) clearInterval(actionClockInterval);
+  actionClockInterval = setInterval(update, 200);
+}
+
 function renderRoom(previous, snapshot) {
   me.isHost = snapshot.hostId === me.playerId;
   const inLobby = snapshot.status === 'lobby';
@@ -717,6 +753,7 @@ function renderRoom(previous, snapshot) {
   $('potAmount').textContent = fmt(snapshot.pot);
   $('sidePot').textContent = fmt(snapshot.pot);
   $('tableStatus').textContent = `${String(snapshot.round).toUpperCase()}  ·  ${snapshot.players.length} PLAYERS  ·  BLINDS ${fmt(snapshot.config.smallBlind)} / ${fmt(snapshot.config.bigBlind)}`;
+  renderActionClock(snapshot);
   const actingPlayer = snapshot.players.find((p) => p.id === snapshot.turnPlayerId);
   const turnCue = $('tableTurnCue');
   turnCue.textContent = snapshot.handOver ? 'HAND COMPLETE' : (actingPlayer ? (actingPlayer.id === me.playerId ? 'YOUR TURN · MAKE A MOVE' : `${actingPlayer.name.toUpperCase()} TO ACT`) : 'WAITING FOR ACTION');
