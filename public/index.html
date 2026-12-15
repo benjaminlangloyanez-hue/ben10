@@ -855,7 +855,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
 @media screen and (min-width:701px){
   html:has(body.playing-mode){
     height:auto!important;min-height:100%!important;
-    overflow-x:hidden!important;overflow-y:auto!important;
+    overflow-x:hidden!important;overflow-y:scroll!important;
     scrollbar-gutter:stable!important;
   }
   body.playing-mode,body.playing-mode .shell{
@@ -1125,7 +1125,7 @@ function setDesktopPageScroll(enabled = true) {
     return;
   }
   const set = (element, values) => Object.entries(values).forEach(([name, value]) => element?.style.setProperty(name, value, 'important'));
-  set(root, {height:'auto', 'overflow-x':'hidden', 'overflow-y':'auto', 'scrollbar-gutter':'stable'});
+  set(root, {height:'auto', 'overflow-x':'hidden', 'overflow-y':'scroll', 'scrollbar-gutter':'stable'});
   set(body, {display:'block', height:'auto', 'min-height':'100vh', 'max-height':'none', 'overflow-x':'hidden', 'overflow-y':'visible', 'touch-action':'auto'});
   set(shell, {display:'block', height:'auto', 'min-height':'100vh', 'max-height':'none', overflow:'visible'});
   set(roomView, {position:'relative', inset:'auto', height:'auto', 'min-height':'calc(100vh - 56px)', 'max-height':'none', overflow:'visible', padding:'8px 0 24px'});
@@ -1146,7 +1146,9 @@ function desktopWheelScroll(event) {
   event.preventDefault();
   const root = document.scrollingElement || document.documentElement;
   const max = Math.max(0, root.scrollHeight - window.innerHeight);
-  root.scrollTop = Math.max(0, Math.min(max, root.scrollTop + event.deltaY));
+  const nextTop = Math.max(0, Math.min(max, root.scrollTop + event.deltaY));
+  root.scrollTop = nextTop;
+  window.scrollTo(0, nextTop);
 }
 document.addEventListener('wheel', desktopWheelScroll, {capture:true, passive:false});
 window.addEventListener('resize', () => setDesktopPageScroll(document.body.classList.contains('playing-mode')));
