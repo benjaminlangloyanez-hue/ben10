@@ -632,6 +632,35 @@ body{background:radial-gradient(ellipse at 50% -18%,#351419 0,transparent 40%),r
   .playing-mode .raise-entry input{width:65px}
 }
 
+
+/* FELT DESKTOP SCROLL FIX — restore normal page scrolling when desktop content exceeds viewport */
+@media (min-width:701px){
+  html:has(body.playing-mode),body.playing-mode{
+    height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;
+  }
+  .playing-mode #roomView{
+    position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;
+    height:auto!important;min-height:100vh;min-height:100dvh;
+    overflow:visible!important;flex:none!important;
+    padding-bottom:24px!important;
+  }
+  .playing-mode #tableLayout{
+    flex:none!important;height:auto!important;min-height:0!important;
+    overflow:visible!important;align-items:start;
+  }
+  .playing-mode #tableLayout>.main-col{
+    height:auto!important;min-height:0!important;overflow:visible!important;
+    grid-template-rows:minmax(500px,calc(100vh - 390px)) auto!important;
+  }
+  .playing-mode .table-card{height:100%;min-height:500px!important;overflow:hidden}
+  .playing-mode .table-wrap{height:100%!important;min-height:500px!important;flex:1 1 auto}
+  .playing-mode .side-panel{position:sticky;top:72px;height:calc(100vh - 88px);max-height:calc(100vh - 88px)}
+}
+@media (min-width:701px) and (max-height:760px){
+  .playing-mode #tableLayout>.main-col{grid-template-rows:500px auto!important}
+  .playing-mode .side-panel{height:auto;max-height:calc(100vh - 88px)}
+}
+
 </style>
 </head>
 <body>
