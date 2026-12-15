@@ -16,6 +16,7 @@ const PORT = Number(process.env.PORT || 10000);
 const HOST = '0.0.0.0';
 const MAX_PLAYERS = 6;
 const ROOM_TTL_MS = 12 * 60 * 60 * 1000;
+const ACTION_TIME_MS = 30 * 1000;
 const AVATARS = ['🦊', '🐺', '🐼', '🐸', '🦁', '🐯', '🐵', '🐧', '🦄', '🐲', '🥷', '👽', '🐙', '🦈', '🦉', '🐻'];
 
 const app = express();
@@ -95,6 +96,10 @@ function attachPlayer(socket, room, player) {
   room.updatedAt = Date.now();
 }
 
+function armTurnClock(room) {
+  room.turnDeadlineAt = room.status === 'playing' && !room.handOver && room.turnPlayerId ? Date.now() + ACTION_TIME_MS : null;
+}
+
 function publishRoom(room) {
   const snapshot = publicRoom(room);
   io.to(room.code).emit('room:update', snapshot);
@@ -154,6 +159,7 @@ io.on('connection', (socket) => {
         bigBlindIndex: -1,
         turnIndex: -1,
         turnPlayerId: null,
+        turnDeadlineAt: null,
         currentBet: 0,
         minRaise: bigBlind,
         round: 'lobby',
@@ -198,6 +204,7 @@ io.on('connection', (socket) => {
       const room = findRoom(socket.data.roomCode);
       if (socket.data.playerId !== room.hostId) throw new Error('Bare verten kan starte neste hånd.');
       startHand(room);
+      armTurnClock(room);
       room.updatedAt = Date.now();
       acknowledge(ack, { ok: true });
       publishRoom(room);
@@ -212,6 +219,7 @@ io.on('connection', (socket) => {
       const player = room.players.find((p) => p.id === socket.data.playerId);
       if (!player || player.socketId !== socket.id) throw new Error('Spillerøkten er ikke lenger aktiv. Koble til på nytt.');
       applyPlayerAction(room, player.id, payload);
+      armTurnClock(room);
       room.updatedAt = Date.now();
       acknowledge(ack, { ok: true });
       publishRoom(room);
@@ -259,6 +267,28 @@ io.on('connection', (socket) => {
     }
   });
 });
+
+// Server-authoritative 30-second action clock. Check when free; fold when facing a bet.
+setInterval(() => {
+  const now = Date.now();
+  for (const room of rooms.values()) {
+    if (!room.turnDeadlineAt || room.turnDeadlineAt > now || room.handOver || !room.turnPlayerId) continue;
+    const player = room.players.find((p) => p.id === room.turnPlayerId);
+    room.turnDeadlineAt = null;
+    if (!player || !player.inHand || player.folded || player.allIn) { armTurnClock(room); continue; }
+    try {
+      const toCall = Math.max(0, room.currentBet - player.streetBet);
+      applyPlayerAction(room, player.id, { type: toCall > 0 ? 'fold' : 'check-call' });
+      room.tableMessage = toCall > 0 ? player.name + ' gikk tom for tid og folder' : player.name + ' gikk tom for tid og checker';
+      room.updatedAt = now;
+      armTurnClock(room);
+      publishRoom(room);
+    } catch (error) {
+      console.error('Action timeout failed:', error.message);
+      armTurnClock(room);
+    }
+  }
+}, 200).unref();
 
 // In-memory rooms are intentionally scoped to this single-instance prototype.
 // Remove abandoned rooms so an idle test server does not accumulate stale state.
