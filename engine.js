@@ -481,6 +481,7 @@ function publicRoom(room) {
     currentBet: room.currentBet,
     minRaise: room.minRaise,
     turnPlayerId: room.turnPlayerId,
+    turnDeadlineAt: room.turnDeadlineAt || null,
     handNo: room.handNo,
     handOver: room.handOver,
     tableMessage: room.tableMessage,
